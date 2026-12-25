@@ -1233,6 +1233,8 @@ def clean_cell_value(raw: str) -> str:
 
 def table_rows(lines: list[str], label: str) -> list[tuple[int, list[str]]]:
     """Return (1-based line number, cells) for every data row of the table with ``label``."""
+    if not lines:  # no manuscript in this copy: nothing to compare against
+        return []
     start = next(i for i, ln in enumerate(lines) if f"\\label{{{label}}}" in ln)
     out: list[tuple[int, list[str]]] = []
     in_body = False
@@ -1289,7 +1291,7 @@ def grep_lines(lines: list[str], token: str) -> list[int]:
 
 def paper_diffs(models: dict[str, Any], stats: dict[str, Any]) -> dict[str, Any]:
     """Every table/prose value in main.tex that differs from the recomputed value."""
-    lines = REG.read_text(MAIN_TEX).splitlines()
+    lines = REG.read_text(MAIN_TEX).splitlines() if MAIN_TEX.exists() else []  # manuscript optional
     changes: list[dict[str, Any]] = []
     for label, (task, cols) in TABLES.items():
         for line_no, cells in table_rows(lines, label):
