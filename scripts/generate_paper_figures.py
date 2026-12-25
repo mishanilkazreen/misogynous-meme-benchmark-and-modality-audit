@@ -129,11 +129,8 @@ def generate_figure_1_generalisation_gap() -> None:
     plt.tight_layout()
     out_file = FIGURES_DIR / "trad_ml_benchmark_comparison.png"
     plt.savefig(out_file, dpi=300, bbox_inches="tight")
-    # Also sync to submission root directory
-    root_file = ROOT_DIR / "submission" / "trad_ml_benchmark_comparison.png"
-    plt.savefig(root_file, dpi=300, bbox_inches="tight")
     plt.close(fig)
-    print(f"Successfully generated consistent Figure 1: {out_file} and {root_file}")
+    print(f"Successfully generated consistent Figure 1: {out_file}")
 
 
 def generate_figure_2_modality_importance() -> None:

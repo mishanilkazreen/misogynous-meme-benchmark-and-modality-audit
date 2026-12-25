@@ -110,6 +110,8 @@ GPU jobs are documented in [`sciama/README.md`](sciama/README.md) (cluster guide
 - **Results overview:** [`results/README.md`](results/README.md)
 - **Prompt templates:** [`docs/PROMPTS.md`](docs/PROMPTS.md) (every prompt, including the Harm-C prompts)
 - **Harm-C results and statistics:** [`results/revision/dis01_harmeme/`](results/revision/dis01_harmeme/)
+- **InternVL seeds 1 to 3 and significance tests:** [`results/revision/r2_sca/`](results/revision/r2_sca/)
+- **False-negative case studies:** [`results/revision/r2_qua/`](results/revision/r2_qua/)
 
 ## Code Quality
 

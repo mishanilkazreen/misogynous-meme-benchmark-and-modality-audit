@@ -8,6 +8,8 @@ prediction files and the Harm-C annotations:
 - How well the rerun of the original Gemini prompt reproduces the committed replies.
 - The best single-word rule, selected on the training split only, as an exploratory shortcut check.
 - Harm-target composition per split and keyword counts for named topics.
+- Recall per severity label ("very harmful", "somewhat harmful") with a two-sided Fisher exact
+  test (where Harm-C draws the line for harm).
 
 Usage:
     uv run python -m scripts.revision.harmeme_analysis
@@ -122,6 +124,37 @@ def _paired_test(first: Rows, second: Rows) -> dict[str, object]:
     }
 
 
+def fisher_exact_p(a: int, b: int, c: int, d: int) -> float:
+    """Two-sided Fisher exact p-value for the 2x2 table [[a, b], [c, d]]."""
+    row1, col1, total = a + b, a + c, a + b + c + d
+
+    def prob(x: int) -> float:
+        return comb(col1, x) * comb(total - col1, row1 - x) / comb(total, row1)
+
+    observed = prob(a)
+    low, high = max(0, row1 - (total - col1)), min(row1, col1)
+    return min(1.0, sum(prob(x) for x in range(low, high + 1) if prob(x) <= observed * (1 + 1e-9)))
+
+
+def _severity_strata(rows: Rows, records: list[dict[str, object]]) -> dict[str, object]:
+    """Harmful memes found per severity label, and a Fisher test of very against somewhat."""
+    severity = {str(rec["id"]): str(rec["labels"][0]) for rec in records}  # type: ignore[index]
+    found = {"very harmful": [0, 0], "somewhat harmful": [0, 0]}
+    for row in rows:
+        level = severity[str(row["image_id"])]
+        if level in found:
+            found[level][0] += int(str(row["prediction"]) == "1")
+            found[level][1] += 1
+    (vf, vn), (sf, sn) = found["very harmful"], found["somewhat harmful"]
+    return {
+        "very_harmful_found": vf,
+        "very_harmful": vn,
+        "somewhat_harmful_found": sf,
+        "somewhat_harmful": sn,
+        "fisher_p": fisher_exact_p(vf, vn - vf, sf, sn - sf),
+    }
+
+
 def _all_negative(rows: Rows) -> Rows:
     return [{**row, "prediction": 0} for row in rows]
 
@@ -194,6 +227,17 @@ def analyse(
                 "without_word": _subset_stats(rows[name], without_word),
             }
             for name in ("svm_rbf", "xgboost", "gemini_original", "gemini_definition")
+        }
+        entry["severity_strata"] = {
+            name: _severity_strata(rows[name], records)
+            for name in (
+                "svm_rbf",
+                "xgboost",
+                "gemini_original",
+                "gemini_definition",
+                "qwen_original",
+                "qwen_definition",
+            )
         }
         entry["keyword_strata_sizes"] = {
             "with_word": len(with_word),

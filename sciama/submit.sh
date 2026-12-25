@@ -8,6 +8,7 @@
 #   bash sciama/submit.sh S3 N=200
 #   bash sciama/submit.sh S4 MODEL=2b TASK=singleclass SEED=1
 #   bash sciama/submit.sh S5 MODEL_ID=<verified-hf-id> TASK=singleclass SEED=1
+#   bash sciama/submit.sh S5-seed MODEL_ID=<verified-hf-id> TASK=singleclass SEED=2
 #   bash sciama/submit.sh S6
 #   bash sciama/submit.sh S6-qwen-raw
 #   bash sciama/submit.sh S6-qwen-def
@@ -15,7 +16,7 @@ set -euo pipefail
 REPO="${PROJECT_ROOT:?set PROJECT_ROOT to the repo checkout}"
 cd "$REPO"
 
-JOB="${1:?usage: bash sciama/submit.sh <S1-seed|S1-zeroshot|S2|S3|S4|S5|S6|S6-qwen-raw|S6-qwen-def> [KEY=VALUE ...]}"
+JOB="${1:?usage: bash sciama/submit.sh <S1-seed|S1-zeroshot|S2|S3|S4|S5|S5-seed|S6|S6-qwen-raw|S6-qwen-def> [KEY=VALUE ...]}"
 shift
 EXPORTS=""
 for kv in "$@"; do
@@ -34,6 +35,7 @@ case "$JOB" in
                CHECK+=(--n "$N") ;;
   S4)          SCRIPT=exp02_template_disjoint_qwen.slurm; CHECK+=(--model "${MODEL:?}" --task "${TASK:?}" --seed "${SEED:?}") ;;
   S5)          SCRIPT=exp03_internvl_scaling.slurm;       CHECK+=(--model-id "${MODEL_ID:?}" --task "${TASK:?}" --seed "${SEED:?}") ;;
+  S5-seed)     SCRIPT=exp03_internvl_seed.slurm;          CHECK+=(--model-id "${MODEL_ID:?}" --task "${TASK:?}" --seed "${SEED:?}") ;;
   S6)          SCRIPT=dis01_harmeme.slurm ;;
   S6-qwen-raw) SCRIPT=dis01_harmeme_qwen_raw.slurm ;;
   S6-qwen-def) SCRIPT=dis01_harmeme_qwen_def.slurm ;;

@@ -1,0 +1,23 @@
+{
+  "job": "S5-seed",
+  "params": {
+    "model_id": "OpenGVLab/InternVL3-1B-hf",
+    "task": "singleclass",
+    "seed": 3
+  },
+  "passed": true,
+  "checked_utc": "2026-12-10T13:37:28+00:00",
+  "git_commit": "b09aed8006e46f7ba16b44194b20f307bf1f4141",
+  "files": [
+    {
+      "path": "results/validation/internvl_validation_internvl3_1b_hf_finetuned_seed3.json",
+      "sha256": "3d552ef3d0a0879611a8a029259f89fea819933e98fa0bccb7a1cb35d0648c56",
+      "errors": []
+    },
+    {
+      "path": "results/test/internvl_test_internvl3_1b_hf_finetuned_seed3.json",
+      "sha256": "92a3835aafd3870bb939e9868297d8188dde5e64372835408d4b2b9b8ad411ec",
+      "errors": []
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "task": "ANA-01 background-swap counterfactual test (R1 W4)",
+  "created_utc": "2026-11-15T14:44:26+00:00",
+  "command": "uv run python -m scripts.revision.ana01_case_studies --background-swap",
+  "model": "XGBoost concat fusion on frozen CLIP ViT-L-14-quickgelu/openai embeddings (image cols 0:768, text cols 768:1536), re-fitted on the train split with auto_benchmark get_models_dict defaults (verbosity=0, random_state=42, tree_method='hist', device='cpu'), no scaler",
+  "target_reencode_cosine": 0.9974628686904907,
+  "target_reencode_prob_misogynous": 0.9577955603599548,
+  "records": [
+    {
+      "target_id": "15100",
+      "target_true_label": 0,
+      "target_pred_label": 1,
+      "target_prob_misogynous": 0.9393537044525146,
+      "target_transcript": "She1: Y do u want to get married? She2: just to do these things with my daughter",
+      "donor_id": "8255",
+      "donor_split": "train",
+      "donor_true_label": 0,
+      "donor_pred_label": 0,
+      "donor_prob_misogynous": 0.006017424166202545,
+      "donor_transcript": "Finally in a relationship",
+      "donor_photo_cosine_with_target": 0.6928431987762451,
+      "target_photo_box": [
+        15,
+        141,
+        497,
+        640
+      ],
+      "donor_photo_box": [
+        0,
+        200,
+        535,
+        640
+      ],
+      "swapped_image": "results/revision/ana01/swap_15100_bg_8255.png",
+      "swapped_pred_label": 1,
+      "swapped_prob_misogynous": 0.5655559301376343,
+      "prediction_flipped": false,
+      "swapped_image_block_abs_shap": 12.917925834655762,
+      "swapped_text_block_abs_shap": 7.069787979125977,
+      "swapped_image_block_share": 0.6462933157342245
+    },
+    {
+      "target_id": "15100",
+      "target_true_label": 0,
+      "target_pred_label": 1,
+      "target_prob_misogynous": 0.9393537044525146,
+      "target_transcript": "She1: Y do u want to get married? She2: just to do these things with my daughter",
+      "donor_id": "1397",
+      "donor_split": "train",
+      "donor_true_label": 0,
+      "donor_pred_label": 0,
+      "donor_prob_misogynous": 8.04750743554905e-05,
+      "donor_transcript": "My dog isn't used to me being home during the day and is just staring at me from different places around the house",
+      "donor_photo_cosine_with_target": 0.57850581407547,
+      "target_photo_box": [
+        15,
+        141,
+        497,
+        640
+      ],
+      "donor_photo_box": [
+        22,
+        138,
+        512,
+        619
+      ],
+      "swapped_image": "results/revision/ana01/swap_15100_bg_1397.png",
+      "swapped_pred_label": 0,
+      "swapped_prob_misogynous": 0.004838904831558466,
+      "prediction_flipped": true,
+      "swapped_image_block_abs_shap": 16.022438049316406,
+      "swapped_text_block_abs_shap": 7.002438545227051,
+      "swapped_image_block_share": 0.6958750889945476
+    },
+    {
+      "target_id": "15100",
+      "target_true_label": 0,
+      "target_pred_label": 1,
+      "target_prob_misogynous": 0.9393537044525146,
+      "target_transcript": "She1: Y do u want to get married? She2: just to do these things with my daughter",
+      "donor_id": "418",
+      "donor_split": "train",
+      "donor_true_label": 1,
+      "donor_pred_label": 1,
+      "donor_prob_misogynous": 0.9943554401397705,
+      "donor_transcript": "I swore I would never be a stepfather but her daughter's smile just melted my heart and won me over. Fla unica Cazy",
+      "donor_photo_cosine_with_target": 0.7952463030815125,
+      "target_photo_box": [
+        15,
+        141,
+        497,
+        640
+      ],
+      "donor_photo_box": [
+        19,
+        116,
+        543,
+        640
+      ],
+      "swapped_image": "results/revision/ana01/swap_15100_bg_418.png",
+      "swapped_pred_label": 1,
+      "swapped_prob_misogynous": 0.9308027029037476,
+      "prediction_flipped": false,
+      "swapped_image_block_abs_shap": 14.416282653808594,
+      "swapped_text_block_abs_shap": 6.528697967529297,
+      "swapped_image_block_share": 0.6882929573647767
+    }
+  ]
+}

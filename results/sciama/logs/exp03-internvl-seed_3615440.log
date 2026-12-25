@@ -1,0 +1,47 @@
+=== JOB exp03-internvl-seed (3615440) on gpu11.pri.sciama.icg.port at 2026-12-10T00:11:40+00:00 ===
+git commit: unknown
+Thu Dec 10 00:11:40 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 565.57.01              Driver Version: 565.57.01      CUDA Version: 12.7     |
+|-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA L40                     Off |   00000000:21:00.0 Off |                    0 |
+| N/A   60C    P0             81W /  300W |       1MiB /  46068MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+                                                                                         
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI        PID   Type   Process name                              GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+PREREQS OK
+trainable params: 17,285,120 || all params: 1,078,182,912 || trainable%: 1.6032
+Split: validation | Filters: ['none'] | Limit: None | LoRA Path: results/models/lora_internvl3_5_1b_hf_singleclass_seed3
+Pre-loading model …
+Loading OpenGVLab/InternVL3_5-1B-hf (4-bit NF4) …
+Loading LoRA adapters from results/models/lora_internvl3_5_1b_hf_singleclass_seed3 …
+Quantized model detected; running with active adapters (unmerged).
+Loaded 1000 samples
+
+--- Filter: none ---
+  acc=0.825  refusals=0.00%
+
+Saved 1 filter rows to $PROJECT_ROOT/results/validation/internvl_validation_internvl3_5_1b_hf_finetuned_seed3.json
+Split: test | Filters: ['none'] | Limit: None | LoRA Path: results/models/lora_internvl3_5_1b_hf_singleclass_seed3
+Pre-loading model …
+Loading OpenGVLab/InternVL3_5-1B-hf (4-bit NF4) …
+Loading LoRA adapters from results/models/lora_internvl3_5_1b_hf_singleclass_seed3 …
+Quantized model detected; running with active adapters (unmerged).
+Loaded 1000 samples
+
+--- Filter: none ---
+  acc=0.654  refusals=0.00%
+
+Saved 1 filter rows to $PROJECT_ROOT/results/test/internvl_test_internvl3_5_1b_hf_finetuned_seed3.json
+=== DONE exp03-seed OpenGVLab/InternVL3_5-1B-hf TASK=singleclass SEED=3 ===

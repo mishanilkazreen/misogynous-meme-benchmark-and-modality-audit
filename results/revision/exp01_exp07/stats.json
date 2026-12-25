@@ -146,45 +146,45 @@
       "B": {
         "metric": "score_b",
         "bootstrapped_file": "results/test/gemini_test_multiclass.json",
-        "point": 0.36508360167077586,
+        "point": 0.7535541705250801,
         "ci95": [
-          0.35889733195728396,
-          0.3714036365225994
+          0.7381613025661321,
+          0.7686032212479895
         ],
         "n_seeds": 1,
         "seed_range": [
-          0.36508360167077586,
-          0.36508360167077586
+          0.7535541705250801,
+          0.7535541705250801
         ]
       }
     },
     "llava_ft": {
       "A": {
         "metric": "score_a",
-        "bootstrapped_file": "results/test/llava_test_llava_1_5_7b_hf_finetuned.json",
-        "point": 0.6297119158705473,
+        "bootstrapped_file": "results/test/llava_test_llava_1_5_7b_hf_finetuned_seed1.json",
+        "point": 0.691611842105263,
         "ci95": [
-          0.5992162866151965,
-          0.6592311546300484
+          0.6628255844578155,
+          0.7203340372472848
         ],
-        "n_seeds": 1,
+        "n_seeds": 3,
         "seed_range": [
-          0.6297119158705473,
-          0.6297119158705473
+          0.691611842105263,
+          0.7284939881549051
         ]
       },
       "B": {
         "metric": "score_b",
-        "bootstrapped_file": "results/test/llava_test_llava_1_5_7b_hf_multiclass_finetuned.json",
-        "point": 0.417114925900047,
+        "bootstrapped_file": "results/test/llava_test_llava_1_5_7b_hf_multiclass_finetuned_seed1.json",
+        "point": 0.6875413599455245,
         "ci95": [
-          0.4086879569657669,
-          0.4257964799861949
+          0.6707426894360604,
+          0.7043860851148799
         ],
-        "n_seeds": 1,
+        "n_seeds": 3,
         "seed_range": [
-          0.417114925900047,
-          0.417114925900047
+          0.6718088623881556,
+          0.6875413599455245
         ]
       }
     },
@@ -192,29 +192,689 @@
       "A": {
         "metric": "score_a",
         "bootstrapped_file": "results/test/llava_test_llava_1_5_7b_hf.json",
-        "point": 0.5949532517869052,
+        "point": 0.5093761056728388,
         "ci95": [
-          0.5629836577580345,
-          0.6258874008711877
+          0.4796800886200464,
+          0.5403507167459788
         ],
         "n_seeds": 1,
         "seed_range": [
-          0.5949532517869052,
-          0.5949532517869052
+          0.5093761056728388,
+          0.5093761056728388
         ]
       },
       "B": {
         "metric": "score_b",
         "bootstrapped_file": "results/test/llava_test_llava_1_5_7b_hf_multiclass.json",
-        "point": 0.41388099324116184,
+        "point": 0.38479548319944873,
         "ci95": [
-          0.40606067743519897,
-          0.42152651930272866
+          0.3640284053935734,
+          0.40500746884708594
         ],
         "n_seeds": 1,
         "seed_range": [
-          0.41388099324116184,
-          0.41388099324116184
+          0.38479548319944873,
+          0.38479548319944873
+        ]
+      }
+    },
+    "ml_combined::AdaBoost Classifier": {
+      "A": {
+        "metric": "score_a",
+        "bootstrapped_file": "auto_benchmark/results/model_results/mami_tabular_model_combined_test/mami_tabular_model_combined_test_predictions.csv",
+        "point": 0.6865012400272733,
+        "ci95": [
+          0.6558111916303341,
+          0.7148248973341175
+        ],
+        "n_seeds": 1,
+        "seed_range": [
+          0.6865012400272733,
+          0.6865012400272733
+        ]
+      },
+      "B": {
+        "metric": "score_b",
+        "bootstrapped_file": "auto_benchmark/results/model_results/mami_tabular_model_multiclass_combined_test/mami_tabular_model_multiclass_combined_test_predictions.csv",
+        "point": 0.6755523957850416,
+        "ci95": [
+          0.6577032621050583,
+          0.6939898472934183
+        ],
+        "n_seeds": 1,
+        "seed_range": [
+          0.6755523957850416,
+          0.6755523957850416
+        ]
+      }
+    },
+    "ml_combined::Bagging Classifier": {
+      "A": {
+        "metric": "score_a",
+        "bootstrapped_file": "auto_benchmark/results/model_results/mami_tabular_model_combined_test/mami_tabular_model_combined_test_predictions.csv",
+        "point": 0.7216934397577619,
+        "ci95": [
+          0.6926677212257757,
+          0.7487368806605478
+        ],
+        "n_seeds": 1,
+        "seed_range": [
+          0.7216934397577619,
+          0.7216934397577619
+        ]
+      },
+      "B": {
+        "metric": "score_b",
+        "bootstrapped_file": "auto_benchmark/results/model_results/mami_tabular_model_multiclass_combined_test/mami_tabular_model_multiclass_combined_test_predictions.csv",
+        "point": 0.6080193073782063,
+        "ci95": [
+          0.5903606908496344,
+          0.6259745404993717
+        ],
+        "n_seeds": 1,
+        "seed_range": [
+          0.6080193073782063,
+          0.6080193073782063
+        ]
+      }
+    },
+    "ml_combined::Bernoulli Naive Bayes": {
+      "A": {
+        "metric": "score_a",
+        "bootstrapped_file": "auto_benchmark/results/model_results/mami_tabular_model_combined_test/mami_tabular_model_combined_test_predictions.csv",
+        "point": 0.7046539875871479,
+        "ci95": [
+          0.674837434339782,
+          0.7323390455827484
+        ],
+        "n_seeds": 1,
+        "seed_range": [
+          0.7046539875871479,
+          0.7046539875871479
+        ]
+      },
+      "B": {
+        "metric": "score_b",
+        "bootstrapped_file": "auto_benchmark/results/model_results/mami_tabular_model_multiclass_combined_test/mami_tabular_model_multiclass_combined_test_predictions.csv",
+        "point": 0.6687147257315834,
+        "ci95": [
+          0.650794035132998,
+          0.6857510884024942
+        ],
+        "n_seeds": 1,
+        "seed_range": [
+          0.6687147257315834,
+          0.6687147257315834
+        ]
+      }
+    },
+    "ml_combined::Decision Tree": {
+      "A": {
+        "metric": "score_a",
+        "bootstrapped_file": "auto_benchmark/results/model_results/mami_tabular_model_combined_test/mami_tabular_model_combined_test_predictions.csv",
+        "point": 0.6545156033594536,
+        "ci95": [
+          0.6247523994085992,
+          0.6826179586524246
+        ],
+        "n_seeds": 1,
+        "seed_range": [
+          0.6545156033594536,
+          0.6545156033594536
+        ]
+      },
+      "B": {
+        "metric": "score_b",
+        "bootstrapped_file": "auto_benchmark/results/model_results/mami_tabular_model_multiclass_combined_test/mami_tabular_model_multiclass_combined_test_predictions.csv",
+        "point": 0.6091389238253974,
+        "ci95": [
+          0.5913491962177615,
+          0.6263125072626103
+        ],
+        "n_seeds": 1,
+        "seed_range": [
+          0.6091389238253974,
+          0.6091389238253974
+        ]
+      }
+    },
+    "ml_combined::Extra Tree Classifier": {
+      "A": {
+        "metric": "score_a",
+        "bootstrapped_file": "auto_benchmark/results/model_results/mami_tabular_model_combined_test/mami_tabular_model_combined_test_predictions.csv",
+        "point": 0.60818826252592,
+        "ci95": [
+          0.5776809678149643,
+          0.6368687674429621
+        ],
+        "n_seeds": 1,
+        "seed_range": [
+          0.60818826252592,
+          0.60818826252592
+        ]
+      },
+      "B": {
+        "metric": "score_b",
+        "bootstrapped_file": "auto_benchmark/results/model_results/mami_tabular_model_multiclass_combined_test/mami_tabular_model_multiclass_combined_test_predictions.csv",
+        "point": 0.5573322688031033,
+        "ci95": [
+          0.5394550046169942,
+          0.5761814286115305
+        ],
+        "n_seeds": 1,
+        "seed_range": [
+          0.5573322688031033,
+          0.5573322688031033
+        ]
+      }
+    },
+    "ml_combined::Extra Trees Classifier": {
+      "A": {
+        "metric": "score_a",
+        "bootstrapped_file": "auto_benchmark/results/model_results/mami_tabular_model_combined_test/mami_tabular_model_combined_test_predictions.csv",
+        "point": 0.7242162802950475,
+        "ci95": [
+          0.6967386728785437,
+          0.7506532152164866
+        ],
+        "n_seeds": 1,
+        "seed_range": [
+          0.7242162802950475,
+          0.7242162802950475
+        ]
+      },
+      "B": {
+        "metric": "score_b",
+        "bootstrapped_file": "auto_benchmark/results/model_results/mami_tabular_model_multiclass_combined_test/mami_tabular_model_multiclass_combined_test_predictions.csv",
+        "point": 0.5340305592970356,
+        "ci95": [
+          0.5154067081948193,
+          0.5517903140407532
+        ],
+        "n_seeds": 1,
+        "seed_range": [
+          0.5340305592970356,
+          0.5340305592970356
+        ]
+      }
+    },
+    "ml_combined::Gaussian Naive Bayes": {
+      "A": {
+        "metric": "score_a",
+        "bootstrapped_file": "auto_benchmark/results/model_results/mami_tabular_model_combined_test/mami_tabular_model_combined_test_predictions.csv",
+        "point": 0.6894341741615507,
+        "ci95": [
+          0.6586862628156974,
+          0.717594442174875
+        ],
+        "n_seeds": 1,
+        "seed_range": [
+          0.6894341741615507,
+          0.6894341741615507
+        ]
+      },
+      "B": {
+        "metric": "score_b",
+        "bootstrapped_file": "auto_benchmark/results/model_results/mami_tabular_model_multiclass_combined_test/mami_tabular_model_multiclass_combined_test_predictions.csv",
+        "point": 0.6735957169323316,
+        "ci95": [
+          0.6559299701074784,
+          0.6913641994447653
+        ],
+        "n_seeds": 1,
+        "seed_range": [
+          0.6735957169323316,
+          0.6735957169323316
+        ]
+      }
+    },
+    "ml_combined::Gradient Boosting Classifier": {
+      "A": {
+        "metric": "score_a",
+        "bootstrapped_file": "auto_benchmark/results/model_results/mami_tabular_model_combined_test/mami_tabular_model_combined_test_predictions.csv",
+        "point": 0.7168680803760327,
+        "ci95": [
+          0.687883040536677,
+          0.7454554160488562
+        ],
+        "n_seeds": 1,
+        "seed_range": [
+          0.7168680803760327,
+          0.7168680803760327
+        ]
+      },
+      "B": {
+        "metric": "score_b",
+        "bootstrapped_file": "auto_benchmark/results/model_results/mami_tabular_model_multiclass_combined_test/mami_tabular_model_multiclass_combined_test_predictions.csv",
+        "point": 0.6765175918390202,
+        "ci95": [
+          0.6582168486890522,
+          0.693614734456994
+        ],
+        "n_seeds": 1,
+        "seed_range": [
+          0.6765175918390202,
+          0.6765175918390202
+        ]
+      }
+    },
+    "ml_combined::Hist Gradient Boosting Classifier": {
+      "A": {
+        "metric": "score_a",
+        "bootstrapped_file": "auto_benchmark/results/model_results/mami_tabular_model_combined_test/mami_tabular_model_combined_test_predictions.csv",
+        "point": 0.7189830099209407,
+        "ci95": [
+          0.6890326310207613,
+          0.7468409755378176
+        ],
+        "n_seeds": 1,
+        "seed_range": [
+          0.7189830099209407,
+          0.7189830099209407
+        ]
+      },
+      "B": {
+        "metric": "score_b",
+        "bootstrapped_file": "auto_benchmark/results/model_results/mami_tabular_model_multiclass_combined_test/mami_tabular_model_multiclass_combined_test_predictions.csv",
+        "point": 0.6813519029038904,
+        "ci95": [
+          0.6625071861242569,
+          0.6991145920756214
+        ],
+        "n_seeds": 1,
+        "seed_range": [
+          0.6813519029038904,
+          0.6813519029038904
+        ]
+      }
+    },
+    "ml_combined::KNN": {
+      "A": {
+        "metric": "score_a",
+        "bootstrapped_file": "auto_benchmark/results/model_results/mami_tabular_model_combined_test/mami_tabular_model_combined_test_predictions.csv",
+        "point": 0.6474270776004403,
+        "ci95": [
+          0.6167328656613111,
+          0.67715728712174
+        ],
+        "n_seeds": 1,
+        "seed_range": [
+          0.6474270776004403,
+          0.6474270776004403
+        ]
+      },
+      "B": {
+        "metric": "score_b",
+        "bootstrapped_file": "auto_benchmark/results/model_results/mami_tabular_model_multiclass_combined_test/mami_tabular_model_multiclass_combined_test_predictions.csv",
+        "point": 0.6718258949338207,
+        "ci95": [
+          0.6549829268233583,
+          0.6881331931301434
+        ],
+        "n_seeds": 1,
+        "seed_range": [
+          0.6718258949338207,
+          0.6718258949338207
+        ]
+      }
+    },
+    "ml_combined::LightGBM": {
+      "A": {
+        "metric": "score_a",
+        "bootstrapped_file": "auto_benchmark/results/model_results/mami_tabular_model_combined_test/mami_tabular_model_combined_test_predictions.csv",
+        "point": 0.712259016926676,
+        "ci95": [
+          0.6841213542114943,
+          0.7403196745976289
+        ],
+        "n_seeds": 1,
+        "seed_range": [
+          0.712259016926676,
+          0.712259016926676
+        ]
+      },
+      "B": {
+        "metric": "score_b",
+        "bootstrapped_file": "auto_benchmark/results/model_results/mami_tabular_model_multiclass_combined_test/mami_tabular_model_multiclass_combined_test_predictions.csv",
+        "point": 0.6877477091394217,
+        "ci95": [
+          0.6685378879058846,
+          0.7052681759148018
+        ],
+        "n_seeds": 1,
+        "seed_range": [
+          0.6877477091394217,
+          0.6877477091394217
+        ]
+      }
+    },
+    "ml_combined::Linear Discriminant Analysis": {
+      "A": {
+        "metric": "score_a",
+        "bootstrapped_file": "auto_benchmark/results/model_results/mami_tabular_model_combined_test/mami_tabular_model_combined_test_predictions.csv",
+        "point": 0.7078415332476335,
+        "ci95": [
+          0.6789345430410895,
+          0.7356273710486144
+        ],
+        "n_seeds": 1,
+        "seed_range": [
+          0.7078415332476335,
+          0.7078415332476335
+        ]
+      },
+      "B": {
+        "metric": "score_b",
+        "bootstrapped_file": "auto_benchmark/results/model_results/mami_tabular_model_multiclass_combined_test/mami_tabular_model_multiclass_combined_test_predictions.csv",
+        "point": 0.7053877141231861,
+        "ci95": [
+          0.6875687363026776,
+          0.7213309369170828
+        ],
+        "n_seeds": 1,
+        "seed_range": [
+          0.7053877141231861,
+          0.7053877141231861
+        ]
+      }
+    },
+    "ml_combined::Logistic Regression": {
+      "A": {
+        "metric": "score_a",
+        "bootstrapped_file": "auto_benchmark/results/model_results/mami_tabular_model_combined_test/mami_tabular_model_combined_test_predictions.csv",
+        "point": 0.7006646912622251,
+        "ci95": [
+          0.6711497052272298,
+          0.728629797444227
+        ],
+        "n_seeds": 1,
+        "seed_range": [
+          0.7006646912622251,
+          0.7006646912622251
+        ]
+      },
+      "B": {
+        "metric": "score_b",
+        "bootstrapped_file": "auto_benchmark/results/model_results/mami_tabular_model_multiclass_combined_test/mami_tabular_model_multiclass_combined_test_predictions.csv",
+        "point": 0.6723275997727141,
+        "ci95": [
+          0.654693858562608,
+          0.6886923814159167
+        ],
+        "n_seeds": 1,
+        "seed_range": [
+          0.6723275997727141,
+          0.6723275997727141
+        ]
+      }
+    },
+    "ml_combined::Neural Network - MLPClassifier": {
+      "A": {
+        "metric": "score_a",
+        "bootstrapped_file": "auto_benchmark/results/model_results/mami_tabular_model_combined_test/mami_tabular_model_combined_test_predictions.csv",
+        "point": 0.7215242946585857,
+        "ci95": [
+          0.6917806661256714,
+          0.7492708546537706
+        ],
+        "n_seeds": 1,
+        "seed_range": [
+          0.7215242946585857,
+          0.7215242946585857
+        ]
+      },
+      "B": {
+        "metric": "score_b",
+        "bootstrapped_file": "auto_benchmark/results/model_results/mami_tabular_model_multiclass_combined_test/mami_tabular_model_multiclass_combined_test_predictions.csv",
+        "point": 0.69760648056626,
+        "ci95": [
+          0.6799067413424494,
+          0.7140667243286433
+        ],
+        "n_seeds": 1,
+        "seed_range": [
+          0.69760648056626,
+          0.69760648056626
+        ]
+      }
+    },
+    "ml_combined::PassiveAggressiveClassifier": {
+      "A": {
+        "metric": "score_a",
+        "bootstrapped_file": "auto_benchmark/results/model_results/mami_tabular_model_combined_test/mami_tabular_model_combined_test_predictions.csv",
+        "point": 0.6897223635709233,
+        "ci95": [
+          0.6606438846809914,
+          0.7193463207115512
+        ],
+        "n_seeds": 1,
+        "seed_range": [
+          0.6897223635709233,
+          0.6897223635709233
+        ]
+      },
+      "B": {
+        "metric": "score_b",
+        "bootstrapped_file": "auto_benchmark/results/model_results/mami_tabular_model_multiclass_combined_test/mami_tabular_model_multiclass_combined_test_predictions.csv",
+        "point": 0.6139127687871679,
+        "ci95": [
+          0.5974576270823441,
+          0.6300404487005082
+        ],
+        "n_seeds": 1,
+        "seed_range": [
+          0.6139127687871679,
+          0.6139127687871679
+        ]
+      }
+    },
+    "ml_combined::Perceptron": {
+      "A": {
+        "metric": "score_a",
+        "bootstrapped_file": "auto_benchmark/results/model_results/mami_tabular_model_combined_test/mami_tabular_model_combined_test_predictions.csv",
+        "point": 0.6912601678837808,
+        "ci95": [
+          0.6618756781444054,
+          0.7203695492191899
+        ],
+        "n_seeds": 1,
+        "seed_range": [
+          0.6912601678837808,
+          0.6912601678837808
+        ]
+      },
+      "B": {
+        "metric": "score_b",
+        "bootstrapped_file": "auto_benchmark/results/model_results/mami_tabular_model_multiclass_combined_test/mami_tabular_model_multiclass_combined_test_predictions.csv",
+        "point": 0.637288641286107,
+        "ci95": [
+          0.6187153865487738,
+          0.6539876377733329
+        ],
+        "n_seeds": 1,
+        "seed_range": [
+          0.637288641286107,
+          0.637288641286107
+        ]
+      }
+    },
+    "ml_combined::Random Forest": {
+      "A": {
+        "metric": "score_a",
+        "bootstrapped_file": "auto_benchmark/results/model_results/mami_tabular_model_combined_test/mami_tabular_model_combined_test_predictions.csv",
+        "point": 0.7197078366391321,
+        "ci95": [
+          0.6913234651541739,
+          0.7477986316723464
+        ],
+        "n_seeds": 1,
+        "seed_range": [
+          0.7197078366391321,
+          0.7197078366391321
+        ]
+      },
+      "B": {
+        "metric": "score_b",
+        "bootstrapped_file": "auto_benchmark/results/model_results/mami_tabular_model_multiclass_combined_test/mami_tabular_model_multiclass_combined_test_predictions.csv",
+        "point": 0.5788807662174319,
+        "ci95": [
+          0.559851610579004,
+          0.5973058986450981
+        ],
+        "n_seeds": 1,
+        "seed_range": [
+          0.5788807662174319,
+          0.5788807662174319
+        ]
+      }
+    },
+    "ml_combined::Ridge Classifier": {
+      "A": {
+        "metric": "score_a",
+        "bootstrapped_file": "auto_benchmark/results/model_results/mami_tabular_model_combined_test/mami_tabular_model_combined_test_predictions.csv",
+        "point": 0.7085099425273547,
+        "ci95": [
+          0.6800103890253063,
+          0.7358652118623142
+        ],
+        "n_seeds": 1,
+        "seed_range": [
+          0.7085099425273547,
+          0.7085099425273547
+        ]
+      },
+      "B": {
+        "metric": "score_b",
+        "bootstrapped_file": "auto_benchmark/results/model_results/mami_tabular_model_multiclass_combined_test/mami_tabular_model_multiclass_combined_test_predictions.csv",
+        "point": 0.6798429208451753,
+        "ci95": [
+          0.6625928978170181,
+          0.6962999739208371
+        ],
+        "n_seeds": 1,
+        "seed_range": [
+          0.6798429208451753,
+          0.6798429208451753
+        ]
+      }
+    },
+    "ml_combined::SGD Classifier": {
+      "A": {
+        "metric": "score_a",
+        "bootstrapped_file": "auto_benchmark/results/model_results/mami_tabular_model_combined_test/mami_tabular_model_combined_test_predictions.csv",
+        "point": 0.6944068102433167,
+        "ci95": [
+          0.6654852704098274,
+          0.7231087730145659
+        ],
+        "n_seeds": 1,
+        "seed_range": [
+          0.6944068102433167,
+          0.6944068102433167
+        ]
+      },
+      "B": {
+        "metric": "score_b",
+        "bootstrapped_file": "auto_benchmark/results/model_results/mami_tabular_model_multiclass_combined_test/mami_tabular_model_multiclass_combined_test_predictions.csv",
+        "point": 0.6486634946535705,
+        "ci95": [
+          0.6311731272838951,
+          0.6653612227272835
+        ],
+        "n_seeds": 1,
+        "seed_range": [
+          0.6486634946535705,
+          0.6486634946535705
+        ]
+      }
+    },
+    "ml_combined::Support Vector Machine - LinearSVC": {
+      "A": {
+        "metric": "score_a",
+        "bootstrapped_file": "auto_benchmark/results/model_results/mami_tabular_model_combined_test/mami_tabular_model_combined_test_predictions.csv",
+        "point": 0.7024974555703437,
+        "ci95": [
+          0.6726401587179728,
+          0.729807300138791
+        ],
+        "n_seeds": 1,
+        "seed_range": [
+          0.7024974555703437,
+          0.7024974555703437
+        ]
+      },
+      "B": {
+        "metric": "score_b",
+        "bootstrapped_file": "auto_benchmark/results/model_results/mami_tabular_model_multiclass_combined_test/mami_tabular_model_multiclass_combined_test_predictions.csv",
+        "point": 0.6667430295222421,
+        "ci95": [
+          0.6505100799835856,
+          0.6826124675295602
+        ],
+        "n_seeds": 1,
+        "seed_range": [
+          0.6667430295222421,
+          0.6667430295222421
+        ]
+      }
+    },
+    "ml_combined::Support Vector Machine - RBF SVC": {
+      "A": {
+        "metric": "score_a",
+        "bootstrapped_file": "auto_benchmark/results/model_results/mami_tabular_model_combined_test/mami_tabular_model_combined_test_predictions.csv",
+        "point": 0.7161206790896169,
+        "ci95": [
+          0.6865509479670396,
+          0.7436492165093975
+        ],
+        "n_seeds": 1,
+        "seed_range": [
+          0.7161206790896169,
+          0.7161206790896169
+        ]
+      },
+      "B": {
+        "metric": "score_b",
+        "bootstrapped_file": "auto_benchmark/results/model_results/mami_tabular_model_multiclass_combined_test/mami_tabular_model_multiclass_combined_test_predictions.csv",
+        "point": 0.7296784714248512,
+        "ci95": [
+          0.7135993670427846,
+          0.7451248945947345
+        ],
+        "n_seeds": 1,
+        "seed_range": [
+          0.7296784714248512,
+          0.7296784714248512
+        ]
+      }
+    },
+    "ml_combined::XGBoost": {
+      "A": {
+        "metric": "score_a",
+        "bootstrapped_file": "auto_benchmark/results/model_results/mami_tabular_model_combined_test/mami_tabular_model_combined_test_predictions.csv",
+        "point": 0.7126890114516936,
+        "ci95": [
+          0.684665117171046,
+          0.7402984281357603
+        ],
+        "n_seeds": 1,
+        "seed_range": [
+          0.7126890114516936,
+          0.7126890114516936
+        ]
+      },
+      "B": {
+        "metric": "score_b",
+        "bootstrapped_file": "auto_benchmark/results/model_results/mami_tabular_model_multiclass_combined_test/mami_tabular_model_multiclass_combined_test_predictions.csv",
+        "point": 0.6895792110567649,
+        "ci95": [
+          0.6703546083774401,
+          0.7073368324770603
+        ],
+        "n_seeds": 1,
+        "seed_range": [
+          0.6895792110567649,
+          0.6895792110567649
         ]
       }
     },
@@ -878,6 +1538,666 @@
         ]
       }
     },
+    "ml_provided::AdaBoost Classifier": {
+      "A": {
+        "metric": "score_a",
+        "bootstrapped_file": "auto_benchmark/results/model_results/mami_tabular_model_provided_test/mami_tabular_model_provided_test_predictions.csv",
+        "point": 0.6928359983715102,
+        "ci95": [
+          0.6637868466961261,
+          0.722315412800252
+        ],
+        "n_seeds": 1,
+        "seed_range": [
+          0.6928359983715102,
+          0.6928359983715102
+        ]
+      },
+      "B": {
+        "metric": "score_b",
+        "bootstrapped_file": "auto_benchmark/results/model_results/mami_tabular_model_multiclass_provided_test/mami_tabular_model_multiclass_provided_test_predictions.csv",
+        "point": 0.6845356169325196,
+        "ci95": [
+          0.6660155551846323,
+          0.7026808836369811
+        ],
+        "n_seeds": 1,
+        "seed_range": [
+          0.6845356169325196,
+          0.6845356169325196
+        ]
+      }
+    },
+    "ml_provided::Bagging Classifier": {
+      "A": {
+        "metric": "score_a",
+        "bootstrapped_file": "auto_benchmark/results/model_results/mami_tabular_model_provided_test/mami_tabular_model_provided_test_predictions.csv",
+        "point": 0.7014529626492356,
+        "ci95": [
+          0.6721630895419112,
+          0.7298505487300614
+        ],
+        "n_seeds": 1,
+        "seed_range": [
+          0.7014529626492356,
+          0.7014529626492356
+        ]
+      },
+      "B": {
+        "metric": "score_b",
+        "bootstrapped_file": "auto_benchmark/results/model_results/mami_tabular_model_multiclass_provided_test/mami_tabular_model_multiclass_provided_test_predictions.csv",
+        "point": 0.6070129175225374,
+        "ci95": [
+          0.5888709328417097,
+          0.6266113710248334
+        ],
+        "n_seeds": 1,
+        "seed_range": [
+          0.6070129175225374,
+          0.6070129175225374
+        ]
+      }
+    },
+    "ml_provided::Bernoulli Naive Bayes": {
+      "A": {
+        "metric": "score_a",
+        "bootstrapped_file": "auto_benchmark/results/model_results/mami_tabular_model_provided_test/mami_tabular_model_provided_test_predictions.csv",
+        "point": 0.6911467637189268,
+        "ci95": [
+          0.6624196468646805,
+          0.720815053984405
+        ],
+        "n_seeds": 1,
+        "seed_range": [
+          0.6911467637189268,
+          0.6911467637189268
+        ]
+      },
+      "B": {
+        "metric": "score_b",
+        "bootstrapped_file": "auto_benchmark/results/model_results/mami_tabular_model_multiclass_provided_test/mami_tabular_model_multiclass_provided_test_predictions.csv",
+        "point": 0.6667662341043075,
+        "ci95": [
+          0.6486842999605958,
+          0.6835953151054889
+        ],
+        "n_seeds": 1,
+        "seed_range": [
+          0.6667662341043075,
+          0.6667662341043075
+        ]
+      }
+    },
+    "ml_provided::Decision Tree": {
+      "A": {
+        "metric": "score_a",
+        "bootstrapped_file": "auto_benchmark/results/model_results/mami_tabular_model_provided_test/mami_tabular_model_provided_test_predictions.csv",
+        "point": 0.6787364174637257,
+        "ci95": [
+          0.6503630847455236,
+          0.7075106312140407
+        ],
+        "n_seeds": 1,
+        "seed_range": [
+          0.6787364174637257,
+          0.6787364174637257
+        ]
+      },
+      "B": {
+        "metric": "score_b",
+        "bootstrapped_file": "auto_benchmark/results/model_results/mami_tabular_model_multiclass_provided_test/mami_tabular_model_multiclass_provided_test_predictions.csv",
+        "point": 0.6192624577060604,
+        "ci95": [
+          0.6033990585016515,
+          0.636224852775326
+        ],
+        "n_seeds": 1,
+        "seed_range": [
+          0.6192624577060604,
+          0.6192624577060604
+        ]
+      }
+    },
+    "ml_provided::Extra Tree Classifier": {
+      "A": {
+        "metric": "score_a",
+        "bootstrapped_file": "auto_benchmark/results/model_results/mami_tabular_model_provided_test/mami_tabular_model_provided_test_predictions.csv",
+        "point": 0.5921875814474991,
+        "ci95": [
+          0.5600024909371744,
+          0.6228177566242593
+        ],
+        "n_seeds": 1,
+        "seed_range": [
+          0.5921875814474991,
+          0.5921875814474991
+        ]
+      },
+      "B": {
+        "metric": "score_b",
+        "bootstrapped_file": "auto_benchmark/results/model_results/mami_tabular_model_multiclass_provided_test/mami_tabular_model_multiclass_provided_test_predictions.csv",
+        "point": 0.5463628332243746,
+        "ci95": [
+          0.5297935244322948,
+          0.5625131154721323
+        ],
+        "n_seeds": 1,
+        "seed_range": [
+          0.5463628332243746,
+          0.5463628332243746
+        ]
+      }
+    },
+    "ml_provided::Extra Trees Classifier": {
+      "A": {
+        "metric": "score_a",
+        "bootstrapped_file": "auto_benchmark/results/model_results/mami_tabular_model_provided_test/mami_tabular_model_provided_test_predictions.csv",
+        "point": 0.7248871623662186,
+        "ci95": [
+          0.696744669562469,
+          0.7517537530944054
+        ],
+        "n_seeds": 1,
+        "seed_range": [
+          0.7248871623662186,
+          0.7248871623662186
+        ]
+      },
+      "B": {
+        "metric": "score_b",
+        "bootstrapped_file": "auto_benchmark/results/model_results/mami_tabular_model_multiclass_provided_test/mami_tabular_model_multiclass_provided_test_predictions.csv",
+        "point": 0.5467320128325356,
+        "ci95": [
+          0.5296009718077334,
+          0.5644626730586211
+        ],
+        "n_seeds": 1,
+        "seed_range": [
+          0.5467320128325356,
+          0.5467320128325356
+        ]
+      }
+    },
+    "ml_provided::Gaussian Naive Bayes": {
+      "A": {
+        "metric": "score_a",
+        "bootstrapped_file": "auto_benchmark/results/model_results/mami_tabular_model_provided_test/mami_tabular_model_provided_test_predictions.csv",
+        "point": 0.6921646479368749,
+        "ci95": [
+          0.6632211096396831,
+          0.7212931995540691
+        ],
+        "n_seeds": 1,
+        "seed_range": [
+          0.6921646479368749,
+          0.6921646479368749
+        ]
+      },
+      "B": {
+        "metric": "score_b",
+        "bootstrapped_file": "auto_benchmark/results/model_results/mami_tabular_model_multiclass_provided_test/mami_tabular_model_multiclass_provided_test_predictions.csv",
+        "point": 0.6643765097032014,
+        "ci95": [
+          0.646315364222181,
+          0.6819722726682576
+        ],
+        "n_seeds": 1,
+        "seed_range": [
+          0.6643765097032014,
+          0.6643765097032014
+        ]
+      }
+    },
+    "ml_provided::Gradient Boosting Classifier": {
+      "A": {
+        "metric": "score_a",
+        "bootstrapped_file": "auto_benchmark/results/model_results/mami_tabular_model_provided_test/mami_tabular_model_provided_test_predictions.csv",
+        "point": 0.7205590075763046,
+        "ci95": [
+          0.6919497662667655,
+          0.7482035426748296
+        ],
+        "n_seeds": 1,
+        "seed_range": [
+          0.7205590075763046,
+          0.7205590075763046
+        ]
+      },
+      "B": {
+        "metric": "score_b",
+        "bootstrapped_file": "auto_benchmark/results/model_results/mami_tabular_model_multiclass_provided_test/mami_tabular_model_multiclass_provided_test_predictions.csv",
+        "point": 0.6782152122472197,
+        "ci95": [
+          0.6595252505151235,
+          0.6966271059178175
+        ],
+        "n_seeds": 1,
+        "seed_range": [
+          0.6782152122472197,
+          0.6782152122472197
+        ]
+      }
+    },
+    "ml_provided::Hist Gradient Boosting Classifier": {
+      "A": {
+        "metric": "score_a",
+        "bootstrapped_file": "auto_benchmark/results/model_results/mami_tabular_model_provided_test/mami_tabular_model_provided_test_predictions.csv",
+        "point": 0.7282379511015735,
+        "ci95": [
+          0.6996244013499028,
+          0.7557116178826342
+        ],
+        "n_seeds": 1,
+        "seed_range": [
+          0.7282379511015735,
+          0.7282379511015735
+        ]
+      },
+      "B": {
+        "metric": "score_b",
+        "bootstrapped_file": "auto_benchmark/results/model_results/mami_tabular_model_multiclass_provided_test/mami_tabular_model_multiclass_provided_test_predictions.csv",
+        "point": 0.6840074466145623,
+        "ci95": [
+          0.6654764891758336,
+          0.7018360733944559
+        ],
+        "n_seeds": 1,
+        "seed_range": [
+          0.6840074466145623,
+          0.6840074466145623
+        ]
+      }
+    },
+    "ml_provided::KNN": {
+      "A": {
+        "metric": "score_a",
+        "bootstrapped_file": "auto_benchmark/results/model_results/mami_tabular_model_provided_test/mami_tabular_model_provided_test_predictions.csv",
+        "point": 0.6367269094541821,
+        "ci95": [
+          0.606239248676342,
+          0.6675971722413623
+        ],
+        "n_seeds": 1,
+        "seed_range": [
+          0.6367269094541821,
+          0.6367269094541821
+        ]
+      },
+      "B": {
+        "metric": "score_b",
+        "bootstrapped_file": "auto_benchmark/results/model_results/mami_tabular_model_multiclass_provided_test/mami_tabular_model_multiclass_provided_test_predictions.csv",
+        "point": 0.69515491618555,
+        "ci95": [
+          0.6783574808622711,
+          0.7114985720572038
+        ],
+        "n_seeds": 1,
+        "seed_range": [
+          0.69515491618555,
+          0.69515491618555
+        ]
+      }
+    },
+    "ml_provided::LightGBM": {
+      "A": {
+        "metric": "score_a",
+        "bootstrapped_file": "auto_benchmark/results/model_results/mami_tabular_model_provided_test/mami_tabular_model_provided_test_predictions.csv",
+        "point": 0.7284618769838669,
+        "ci95": [
+          0.7011657001254197,
+          0.7557435445637553
+        ],
+        "n_seeds": 1,
+        "seed_range": [
+          0.7284618769838669,
+          0.7284618769838669
+        ]
+      },
+      "B": {
+        "metric": "score_b",
+        "bootstrapped_file": "auto_benchmark/results/model_results/mami_tabular_model_multiclass_provided_test/mami_tabular_model_multiclass_provided_test_predictions.csv",
+        "point": 0.6944498648088916,
+        "ci95": [
+          0.6763865761619761,
+          0.712645361106929
+        ],
+        "n_seeds": 1,
+        "seed_range": [
+          0.6944498648088916,
+          0.6944498648088916
+        ]
+      }
+    },
+    "ml_provided::Linear Discriminant Analysis": {
+      "A": {
+        "metric": "score_a",
+        "bootstrapped_file": "auto_benchmark/results/model_results/mami_tabular_model_provided_test/mami_tabular_model_provided_test_predictions.csv",
+        "point": 0.7279719582696524,
+        "ci95": [
+          0.7001494547848968,
+          0.7557303503852548
+        ],
+        "n_seeds": 1,
+        "seed_range": [
+          0.7279719582696524,
+          0.7279719582696524
+        ]
+      },
+      "B": {
+        "metric": "score_b",
+        "bootstrapped_file": "auto_benchmark/results/model_results/mami_tabular_model_multiclass_provided_test/mami_tabular_model_multiclass_provided_test_predictions.csv",
+        "point": 0.7107629645159597,
+        "ci95": [
+          0.6940586738744993,
+          0.7258575287946296
+        ],
+        "n_seeds": 1,
+        "seed_range": [
+          0.7107629645159597,
+          0.7107629645159597
+        ]
+      }
+    },
+    "ml_provided::Logistic Regression": {
+      "A": {
+        "metric": "score_a",
+        "bootstrapped_file": "auto_benchmark/results/model_results/mami_tabular_model_provided_test/mami_tabular_model_provided_test_predictions.csv",
+        "point": 0.7037509685064491,
+        "ci95": [
+          0.6742325409881573,
+          0.7326233577470647
+        ],
+        "n_seeds": 1,
+        "seed_range": [
+          0.7037509685064491,
+          0.7037509685064491
+        ]
+      },
+      "B": {
+        "metric": "score_b",
+        "bootstrapped_file": "auto_benchmark/results/model_results/mami_tabular_model_multiclass_provided_test/mami_tabular_model_multiclass_provided_test_predictions.csv",
+        "point": 0.6812353902241101,
+        "ci95": [
+          0.6644673832770006,
+          0.6979169208483823
+        ],
+        "n_seeds": 1,
+        "seed_range": [
+          0.6812353902241101,
+          0.6812353902241101
+        ]
+      }
+    },
+    "ml_provided::Neural Network - MLPClassifier": {
+      "A": {
+        "metric": "score_a",
+        "bootstrapped_file": "auto_benchmark/results/model_results/mami_tabular_model_provided_test/mami_tabular_model_provided_test_predictions.csv",
+        "point": 0.7185149638899363,
+        "ci95": [
+          0.690639210501694,
+          0.7459137896803966
+        ],
+        "n_seeds": 1,
+        "seed_range": [
+          0.7185149638899363,
+          0.7185149638899363
+        ]
+      },
+      "B": {
+        "metric": "score_b",
+        "bootstrapped_file": "auto_benchmark/results/model_results/mami_tabular_model_multiclass_provided_test/mami_tabular_model_multiclass_provided_test_predictions.csv",
+        "point": 0.7076312412951543,
+        "ci95": [
+          0.6902609319114986,
+          0.7242750599128707
+        ],
+        "n_seeds": 1,
+        "seed_range": [
+          0.7076312412951543,
+          0.7076312412951543
+        ]
+      }
+    },
+    "ml_provided::PassiveAggressiveClassifier": {
+      "A": {
+        "metric": "score_a",
+        "bootstrapped_file": "auto_benchmark/results/model_results/mami_tabular_model_provided_test/mami_tabular_model_provided_test_predictions.csv",
+        "point": 0.7078471431476736,
+        "ci95": [
+          0.6798552885489324,
+          0.7369486255494665
+        ],
+        "n_seeds": 1,
+        "seed_range": [
+          0.7078471431476736,
+          0.7078471431476736
+        ]
+      },
+      "B": {
+        "metric": "score_b",
+        "bootstrapped_file": "auto_benchmark/results/model_results/mami_tabular_model_multiclass_provided_test/mami_tabular_model_multiclass_provided_test_predictions.csv",
+        "point": 0.6140190794728603,
+        "ci95": [
+          0.5965064780013094,
+          0.6306009463093245
+        ],
+        "n_seeds": 1,
+        "seed_range": [
+          0.6140190794728603,
+          0.6140190794728603
+        ]
+      }
+    },
+    "ml_provided::Perceptron": {
+      "A": {
+        "metric": "score_a",
+        "bootstrapped_file": "auto_benchmark/results/model_results/mami_tabular_model_provided_test/mami_tabular_model_provided_test_predictions.csv",
+        "point": 0.6993313503767722,
+        "ci95": [
+          0.6701906154306678,
+          0.7282427942729118
+        ],
+        "n_seeds": 1,
+        "seed_range": [
+          0.6993313503767722,
+          0.6993313503767722
+        ]
+      },
+      "B": {
+        "metric": "score_b",
+        "bootstrapped_file": "auto_benchmark/results/model_results/mami_tabular_model_multiclass_provided_test/mami_tabular_model_multiclass_provided_test_predictions.csv",
+        "point": 0.6509415208765064,
+        "ci95": [
+          0.6334712309244551,
+          0.6678310722862181
+        ],
+        "n_seeds": 1,
+        "seed_range": [
+          0.6509415208765064,
+          0.6509415208765064
+        ]
+      }
+    },
+    "ml_provided::Random Forest": {
+      "A": {
+        "metric": "score_a",
+        "bootstrapped_file": "auto_benchmark/results/model_results/mami_tabular_model_provided_test/mami_tabular_model_provided_test_predictions.csv",
+        "point": 0.7316954074683251,
+        "ci95": [
+          0.7038577508617645,
+          0.7585885768867351
+        ],
+        "n_seeds": 1,
+        "seed_range": [
+          0.7316954074683251,
+          0.7316954074683251
+        ]
+      },
+      "B": {
+        "metric": "score_b",
+        "bootstrapped_file": "auto_benchmark/results/model_results/mami_tabular_model_multiclass_provided_test/mami_tabular_model_multiclass_provided_test_predictions.csv",
+        "point": 0.5777435024500329,
+        "ci95": [
+          0.5586360639505333,
+          0.5960104612334558
+        ],
+        "n_seeds": 1,
+        "seed_range": [
+          0.5777435024500329,
+          0.5777435024500329
+        ]
+      }
+    },
+    "ml_provided::Ridge Classifier": {
+      "A": {
+        "metric": "score_a",
+        "bootstrapped_file": "auto_benchmark/results/model_results/mami_tabular_model_provided_test/mami_tabular_model_provided_test_predictions.csv",
+        "point": 0.7201388693818398,
+        "ci95": [
+          0.6925860980511748,
+          0.748543894015447
+        ],
+        "n_seeds": 1,
+        "seed_range": [
+          0.7201388693818398,
+          0.7201388693818398
+        ]
+      },
+      "B": {
+        "metric": "score_b",
+        "bootstrapped_file": "auto_benchmark/results/model_results/mami_tabular_model_multiclass_provided_test/mami_tabular_model_multiclass_provided_test_predictions.csv",
+        "point": 0.6824722341688163,
+        "ci95": [
+          0.6648903596372983,
+          0.6988777751202454
+        ],
+        "n_seeds": 1,
+        "seed_range": [
+          0.6824722341688163,
+          0.6824722341688163
+        ]
+      }
+    },
+    "ml_provided::SGD Classifier": {
+      "A": {
+        "metric": "score_a",
+        "bootstrapped_file": "auto_benchmark/results/model_results/mami_tabular_model_provided_test/mami_tabular_model_provided_test_predictions.csv",
+        "point": 0.7066207965708604,
+        "ci95": [
+          0.6777911200383183,
+          0.7349603405422909
+        ],
+        "n_seeds": 1,
+        "seed_range": [
+          0.7066207965708604,
+          0.7066207965708604
+        ]
+      },
+      "B": {
+        "metric": "score_b",
+        "bootstrapped_file": "auto_benchmark/results/model_results/mami_tabular_model_multiclass_provided_test/mami_tabular_model_multiclass_provided_test_predictions.csv",
+        "point": 0.6564451961974583,
+        "ci95": [
+          0.6386019680961122,
+          0.673297858032177
+        ],
+        "n_seeds": 1,
+        "seed_range": [
+          0.6564451961974583,
+          0.6564451961974583
+        ]
+      }
+    },
+    "ml_provided::Support Vector Machine - LinearSVC": {
+      "A": {
+        "metric": "score_a",
+        "bootstrapped_file": "auto_benchmark/results/model_results/mami_tabular_model_provided_test/mami_tabular_model_provided_test_predictions.csv",
+        "point": 0.7030533590271779,
+        "ci95": [
+          0.6738876051743999,
+          0.7303943448316984
+        ],
+        "n_seeds": 1,
+        "seed_range": [
+          0.7030533590271779,
+          0.7030533590271779
+        ]
+      },
+      "B": {
+        "metric": "score_b",
+        "bootstrapped_file": "auto_benchmark/results/model_results/mami_tabular_model_multiclass_provided_test/mami_tabular_model_multiclass_provided_test_predictions.csv",
+        "point": 0.672866259514598,
+        "ci95": [
+          0.6549121459353847,
+          0.690713701313105
+        ],
+        "n_seeds": 1,
+        "seed_range": [
+          0.672866259514598,
+          0.672866259514598
+        ]
+      }
+    },
+    "ml_provided::Support Vector Machine - RBF SVC": {
+      "A": {
+        "metric": "score_a",
+        "bootstrapped_file": "auto_benchmark/results/model_results/mami_tabular_model_provided_test/mami_tabular_model_provided_test_predictions.csv",
+        "point": 0.7203626103941635,
+        "ci95": [
+          0.6919883208722215,
+          0.7487286507165877
+        ],
+        "n_seeds": 1,
+        "seed_range": [
+          0.7203626103941635,
+          0.7203626103941635
+        ]
+      },
+      "B": {
+        "metric": "score_b",
+        "bootstrapped_file": "auto_benchmark/results/model_results/mami_tabular_model_multiclass_provided_test/mami_tabular_model_multiclass_provided_test_predictions.csv",
+        "point": 0.7321382757400381,
+        "ci95": [
+          0.714787326291323,
+          0.7485904624758241
+        ],
+        "n_seeds": 1,
+        "seed_range": [
+          0.7321382757400381,
+          0.7321382757400381
+        ]
+      }
+    },
+    "ml_provided::XGBoost": {
+      "A": {
+        "metric": "score_a",
+        "bootstrapped_file": "auto_benchmark/results/model_results/mami_tabular_model_provided_test/mami_tabular_model_provided_test_predictions.csv",
+        "point": 0.7321250581433982,
+        "ci95": [
+          0.7032456634346876,
+          0.7595012603116569
+        ],
+        "n_seeds": 1,
+        "seed_range": [
+          0.7321250581433982,
+          0.7321250581433982
+        ]
+      },
+      "B": {
+        "metric": "score_b",
+        "bootstrapped_file": "auto_benchmark/results/model_results/mami_tabular_model_multiclass_provided_test/mami_tabular_model_multiclass_provided_test_predictions.csv",
+        "point": 0.6842716940453263,
+        "ci95": [
+          0.6650060809969215,
+          0.7019473789239706
+        ],
+        "n_seeds": 1,
+        "seed_range": [
+          0.6842716940453263,
+          0.6842716940453263
+        ]
+      }
+    },
     "qwen2b_ft": {
       "A": {
         "metric": "score_a",
@@ -1027,138 +2347,6 @@
           0.4377249320554541
         ]
       }
-    },
-    "ml_provided::KNN": {
-      "note": "not computable: per-sample predictions for this text variant are not in the repository (only aggregate summary JSONs)"
-    },
-    "ml_combined::KNN": {
-      "note": "not computable: per-sample predictions for this text variant are not in the repository (only aggregate summary JSONs)"
-    },
-    "ml_provided::Logistic Regression": {
-      "note": "not computable: per-sample predictions for this text variant are not in the repository (only aggregate summary JSONs)"
-    },
-    "ml_combined::Logistic Regression": {
-      "note": "not computable: per-sample predictions for this text variant are not in the repository (only aggregate summary JSONs)"
-    },
-    "ml_provided::SGD Classifier": {
-      "note": "not computable: per-sample predictions for this text variant are not in the repository (only aggregate summary JSONs)"
-    },
-    "ml_combined::SGD Classifier": {
-      "note": "not computable: per-sample predictions for this text variant are not in the repository (only aggregate summary JSONs)"
-    },
-    "ml_provided::Ridge Classifier": {
-      "note": "not computable: per-sample predictions for this text variant are not in the repository (only aggregate summary JSONs)"
-    },
-    "ml_combined::Ridge Classifier": {
-      "note": "not computable: per-sample predictions for this text variant are not in the repository (only aggregate summary JSONs)"
-    },
-    "ml_provided::Perceptron": {
-      "note": "not computable: per-sample predictions for this text variant are not in the repository (only aggregate summary JSONs)"
-    },
-    "ml_combined::Perceptron": {
-      "note": "not computable: per-sample predictions for this text variant are not in the repository (only aggregate summary JSONs)"
-    },
-    "ml_provided::PassiveAggressiveClassifier": {
-      "note": "not computable: per-sample predictions for this text variant are not in the repository (only aggregate summary JSONs)"
-    },
-    "ml_combined::PassiveAggressiveClassifier": {
-      "note": "not computable: per-sample predictions for this text variant are not in the repository (only aggregate summary JSONs)"
-    },
-    "ml_provided::Linear Discriminant Analysis": {
-      "note": "not computable: per-sample predictions for this text variant are not in the repository (only aggregate summary JSONs)"
-    },
-    "ml_combined::Linear Discriminant Analysis": {
-      "note": "not computable: per-sample predictions for this text variant are not in the repository (only aggregate summary JSONs)"
-    },
-    "ml_provided::Support Vector Machine - LinearSVC": {
-      "note": "not computable: per-sample predictions for this text variant are not in the repository (only aggregate summary JSONs)"
-    },
-    "ml_combined::Support Vector Machine - LinearSVC": {
-      "note": "not computable: per-sample predictions for this text variant are not in the repository (only aggregate summary JSONs)"
-    },
-    "ml_provided::Support Vector Machine - RBF SVC": {
-      "note": "not computable: per-sample predictions for this text variant are not in the repository (only aggregate summary JSONs)"
-    },
-    "ml_combined::Support Vector Machine - RBF SVC": {
-      "note": "not computable: per-sample predictions for this text variant are not in the repository (only aggregate summary JSONs)"
-    },
-    "ml_provided::Neural Network - MLPClassifier": {
-      "note": "not computable: per-sample predictions for this text variant are not in the repository (only aggregate summary JSONs)"
-    },
-    "ml_combined::Neural Network - MLPClassifier": {
-      "note": "not computable: per-sample predictions for this text variant are not in the repository (only aggregate summary JSONs)"
-    },
-    "ml_provided::Extra Tree Classifier": {
-      "note": "not computable: per-sample predictions for this text variant are not in the repository (only aggregate summary JSONs)"
-    },
-    "ml_combined::Extra Tree Classifier": {
-      "note": "not computable: per-sample predictions for this text variant are not in the repository (only aggregate summary JSONs)"
-    },
-    "ml_provided::Bernoulli Naive Bayes": {
-      "note": "not computable: per-sample predictions for this text variant are not in the repository (only aggregate summary JSONs)"
-    },
-    "ml_combined::Bernoulli Naive Bayes": {
-      "note": "not computable: per-sample predictions for this text variant are not in the repository (only aggregate summary JSONs)"
-    },
-    "ml_provided::Gaussian Naive Bayes": {
-      "note": "not computable: per-sample predictions for this text variant are not in the repository (only aggregate summary JSONs)"
-    },
-    "ml_combined::Gaussian Naive Bayes": {
-      "note": "not computable: per-sample predictions for this text variant are not in the repository (only aggregate summary JSONs)"
-    },
-    "ml_provided::Decision Tree": {
-      "note": "not computable: per-sample predictions for this text variant are not in the repository (only aggregate summary JSONs)"
-    },
-    "ml_combined::Decision Tree": {
-      "note": "not computable: per-sample predictions for this text variant are not in the repository (only aggregate summary JSONs)"
-    },
-    "ml_provided::Random Forest": {
-      "note": "not computable: per-sample predictions for this text variant are not in the repository (only aggregate summary JSONs)"
-    },
-    "ml_combined::Random Forest": {
-      "note": "not computable: per-sample predictions for this text variant are not in the repository (only aggregate summary JSONs)"
-    },
-    "ml_provided::Hist Gradient Boosting Classifier": {
-      "note": "not computable: per-sample predictions for this text variant are not in the repository (only aggregate summary JSONs)"
-    },
-    "ml_combined::Hist Gradient Boosting Classifier": {
-      "note": "not computable: per-sample predictions for this text variant are not in the repository (only aggregate summary JSONs)"
-    },
-    "ml_provided::Gradient Boosting Classifier": {
-      "note": "not computable: per-sample predictions for this text variant are not in the repository (only aggregate summary JSONs)"
-    },
-    "ml_combined::Gradient Boosting Classifier": {
-      "note": "not computable: per-sample predictions for this text variant are not in the repository (only aggregate summary JSONs)"
-    },
-    "ml_provided::XGBoost": {
-      "note": "not computable: per-sample predictions for this text variant are not in the repository (only aggregate summary JSONs)"
-    },
-    "ml_combined::XGBoost": {
-      "note": "not computable: per-sample predictions for this text variant are not in the repository (only aggregate summary JSONs)"
-    },
-    "ml_provided::LightGBM": {
-      "note": "not computable: per-sample predictions for this text variant are not in the repository (only aggregate summary JSONs)"
-    },
-    "ml_combined::LightGBM": {
-      "note": "not computable: per-sample predictions for this text variant are not in the repository (only aggregate summary JSONs)"
-    },
-    "ml_provided::Extra Trees Classifier": {
-      "note": "not computable: per-sample predictions for this text variant are not in the repository (only aggregate summary JSONs)"
-    },
-    "ml_combined::Extra Trees Classifier": {
-      "note": "not computable: per-sample predictions for this text variant are not in the repository (only aggregate summary JSONs)"
-    },
-    "ml_provided::AdaBoost Classifier": {
-      "note": "not computable: per-sample predictions for this text variant are not in the repository (only aggregate summary JSONs)"
-    },
-    "ml_combined::AdaBoost Classifier": {
-      "note": "not computable: per-sample predictions for this text variant are not in the repository (only aggregate summary JSONs)"
-    },
-    "ml_provided::Bagging Classifier": {
-      "note": "not computable: per-sample predictions for this text variant are not in the repository (only aggregate summary JSONs)"
-    },
-    "ml_combined::Bagging Classifier": {
-      "note": "not computable: per-sample predictions for this text variant are not in the repository (only aggregate summary JSONs)"
     }
   },
   "paired_tests_test": {
@@ -1178,9 +2366,9 @@
       "mcnemar": {
         "x_only_correct": 160,
         "y_only_correct": 65,
-        "p_exact": 1.9960188179157773e-10,
+        "p_exact": 1.9960188179157737e-10,
         "chi2_cc": 39.27111111111111,
-        "p_chi2_cc": 3.688585636387872e-10,
+        "p_chi2_cc": 3.6885856363878727e-10,
         "acc_x": 0.882,
         "acc_y": 0.787
       },
@@ -1202,7 +2390,7 @@
             0.12656091909486267
           ],
           "p_bootstrap_two_sided": 0.0,
-          "mcnemar_p_exact": 1.9960188179157773e-10
+          "mcnemar_p_exact": 1.9960188179157737e-10
         },
         {
           "metric": "score_a",
@@ -1217,7 +2405,7 @@
             0.15129383186501325
           ],
           "p_bootstrap_two_sided": 0.0,
-          "mcnemar_p_exact": 3.752772069621273e-16
+          "mcnemar_p_exact": 3.7527720696212507e-16
         },
         {
           "metric": "score_a",
@@ -1232,7 +2420,7 @@
             0.14972354407021518
           ],
           "p_bootstrap_two_sided": 0.0,
-          "mcnemar_p_exact": 3.2493450760718367e-15
+          "mcnemar_p_exact": 3.249345076071823e-15
         },
         {
           "metric": "score_a",
@@ -1247,7 +2435,7 @@
             0.1339002265402862
           ],
           "p_bootstrap_two_sided": 0.0,
-          "mcnemar_p_exact": 1.4678071430318404e-12
+          "mcnemar_p_exact": 1.4678071430318424e-12
         }
       ]
     },
@@ -1256,14 +2444,14 @@
       "x_file": "results/test/gemini_test_multiclass.json",
       "y_file": "results/test/qwen2vl_test_qwen2_vl_7b_instruct_multiclass_finetuned_seed1.json",
       "n": 1000,
-      "x": 0.36508360167077586,
+      "x": 0.7535541705250801,
       "y": 0.7532033434025595,
-      "delta": -0.3881197417317836,
+      "delta": 0.0003508271225206583,
       "delta_ci95": [
-        -0.4024972710966805,
-        -0.37175578668609255
+        -0.015904743470452988,
+        0.017243209033377532
       ],
-      "p_bootstrap_two_sided": 0.0,
+      "p_bootstrap_two_sided": 0.97,
       "x_model": "Gemini 3.1 Flash Lite",
       "y_model": "Qwen2-VL-7B QLoRA",
       "x_variant": null,
@@ -1274,40 +2462,40 @@
           "x_file": "results/test/gemini_test_multiclass.json",
           "y_file": "results/test/qwen2vl_test_qwen2_vl_7b_instruct_multiclass_finetuned_seed1.json",
           "n": 1000,
-          "x": 0.36508360167077586,
+          "x": 0.7535541705250801,
           "y": 0.7532033434025595,
-          "delta": -0.3881197417317836,
+          "delta": 0.0003508271225206583,
           "delta_ci95": [
-            -0.4024972710966805,
-            -0.37175578668609255
+            -0.015904743470452988,
+            0.017243209033377532
           ],
-          "p_bootstrap_two_sided": 0.0
+          "p_bootstrap_two_sided": 0.97
         },
         {
           "metric": "score_b",
           "x_file": "results/test/gemini_test_multiclass.json",
           "y_file": "results/test/qwen2vl_test_qwen2_vl_7b_instruct_multiclass_finetuned_seed2.json",
           "n": 1000,
-          "x": 0.36508360167077586,
+          "x": 0.7535541705250801,
           "y": 0.7428093205479707,
-          "delta": -0.3777257188771948,
+          "delta": 0.01074484997710945,
           "delta_ci95": [
-            -0.3918369889486611,
-            -0.36217636143399695
+            -0.0050951949200870065,
+            0.026678761720336647
           ],
-          "p_bootstrap_two_sided": 0.0
+          "p_bootstrap_two_sided": 0.189
         },
         {
           "metric": "score_b",
           "x_file": "results/test/gemini_test_multiclass.json",
           "y_file": "results/test/qwen2vl_test_qwen2_vl_7b_instruct_multiclass_finetuned_seed3.json",
           "n": 1000,
-          "x": 0.36508360167077586,
+          "x": 0.7535541705250801,
           "y": 0.7194948232343082,
-          "delta": -0.3544112215635324,
+          "delta": 0.03405934729077187,
           "delta_ci95": [
-            -0.3689759882336483,
-            -0.3385187661099089
+            0.017803587405646255,
+            0.04962202687571256
           ],
           "p_bootstrap_two_sided": 0.0
         },
@@ -1316,31 +2504,120 @@
           "x_file": "results/test/gemini_test_multiclass.json",
           "y_file": "results/test/qwen2vl_test_qwen2_vl_7b_instruct_multiclass_finetuned_seed4.json",
           "n": 1000,
-          "x": 0.36508360167077586,
+          "x": 0.7535541705250801,
           "y": 0.7400757646775494,
-          "delta": -0.37499216300677357,
+          "delta": 0.013478405847530683,
           "delta_ci95": [
-            -0.3893267980603129,
-            -0.35859324872066844
+            -0.0029683177495100272,
+            0.0291324559035477
           ],
-          "p_bootstrap_two_sided": 0.0
+          "p_bootstrap_two_sided": 0.108
         },
         {
           "metric": "score_b",
           "x_file": "results/test/gemini_test_multiclass.json",
           "y_file": "results/test/qwen2vl_test_qwen2_vl_7b_instruct_multiclass_finetuned_seed5.json",
           "n": 1000,
-          "x": 0.36508360167077586,
+          "x": 0.7535541705250801,
           "y": 0.7342479312363893,
-          "delta": -0.36916432956561346,
+          "delta": 0.019306239288690796,
           "delta_ci95": [
-            -0.3835533864844228,
-            -0.35371965590503485
+            0.0016417496534172683,
+            0.03652198500706426
           ],
-          "p_bootstrap_two_sided": 0.0
+          "p_bootstrap_two_sided": 0.033
         }
+      ]
+    },
+    "qwen7b_qlora_vs_svm_rbf_provided__task_B": {
+      "metric": "score_b",
+      "x_file": "results/test/qwen2vl_test_qwen2_vl_7b_instruct_multiclass_finetuned_seed1.json",
+      "y_file": "auto_benchmark/results/model_results/mami_tabular_model_multiclass_provided_test/mami_tabular_model_multiclass_provided_test_predictions.csv",
+      "n": 1000,
+      "x": 0.7532033434025595,
+      "y": 0.7321382757400381,
+      "delta": 0.021065067662521364,
+      "delta_ci95": [
+        0.0031778312338044345,
+        0.03790646237491092
       ],
-      "warning": "constant-prediction (likely failed) run(s): ['results/test/gemini_test_multiclass.json']"
+      "p_bootstrap_two_sided": 0.017,
+      "x_model": "Qwen2-VL-7B QLoRA",
+      "y_model": "SVM-RBF",
+      "x_variant": null,
+      "y_variant": "provided",
+      "all_seed_pairs": [
+        {
+          "metric": "score_b",
+          "x_file": "results/test/qwen2vl_test_qwen2_vl_7b_instruct_multiclass_finetuned_seed1.json",
+          "y_file": "auto_benchmark/results/model_results/mami_tabular_model_multiclass_provided_test/mami_tabular_model_multiclass_provided_test_predictions.csv",
+          "n": 1000,
+          "x": 0.7532033434025595,
+          "y": 0.7321382757400381,
+          "delta": 0.021065067662521364,
+          "delta_ci95": [
+            0.0031778312338044345,
+            0.03790646237491092
+          ],
+          "p_bootstrap_two_sided": 0.017
+        },
+        {
+          "metric": "score_b",
+          "x_file": "results/test/qwen2vl_test_qwen2_vl_7b_instruct_multiclass_finetuned_seed2.json",
+          "y_file": "auto_benchmark/results/model_results/mami_tabular_model_multiclass_provided_test/mami_tabular_model_multiclass_provided_test_predictions.csv",
+          "n": 1000,
+          "x": 0.7428093205479707,
+          "y": 0.7321382757400381,
+          "delta": 0.010671044807932573,
+          "delta_ci95": [
+            -0.006503602684414,
+            0.028399337132724023
+          ],
+          "p_bootstrap_two_sided": 0.2415
+        },
+        {
+          "metric": "score_b",
+          "x_file": "results/test/qwen2vl_test_qwen2_vl_7b_instruct_multiclass_finetuned_seed3.json",
+          "y_file": "auto_benchmark/results/model_results/mami_tabular_model_multiclass_provided_test/mami_tabular_model_multiclass_provided_test_predictions.csv",
+          "n": 1000,
+          "x": 0.7194948232343082,
+          "y": 0.7321382757400381,
+          "delta": -0.012643452505729846,
+          "delta_ci95": [
+            -0.03156610328162599,
+            0.00626594759603346
+          ],
+          "p_bootstrap_two_sided": 0.1865
+        },
+        {
+          "metric": "score_b",
+          "x_file": "results/test/qwen2vl_test_qwen2_vl_7b_instruct_multiclass_finetuned_seed4.json",
+          "y_file": "auto_benchmark/results/model_results/mami_tabular_model_multiclass_provided_test/mami_tabular_model_multiclass_provided_test_predictions.csv",
+          "n": 1000,
+          "x": 0.7400757646775494,
+          "y": 0.7321382757400381,
+          "delta": 0.007937488937511339,
+          "delta_ci95": [
+            -0.011595678384301283,
+            0.02653447017671969
+          ],
+          "p_bootstrap_two_sided": 0.395
+        },
+        {
+          "metric": "score_b",
+          "x_file": "results/test/qwen2vl_test_qwen2_vl_7b_instruct_multiclass_finetuned_seed5.json",
+          "y_file": "auto_benchmark/results/model_results/mami_tabular_model_multiclass_provided_test/mami_tabular_model_multiclass_provided_test_predictions.csv",
+          "n": 1000,
+          "x": 0.7342479312363893,
+          "y": 0.7321382757400381,
+          "delta": 0.002109655496351226,
+          "delta_ci95": [
+            -0.01654632083283847,
+            0.02032163209946661
+          ],
+          "p_bootstrap_two_sided": 0.8215
+        }
+      ]
     },
     "qwen7b_qlora_vs_svm_rbf_paddleocr__task_B": {
       "metric": "score_b",
@@ -1430,8 +2707,34 @@
           ],
           "p_bootstrap_two_sided": 0.929
         }
+      ]
+    },
+    "svm_rbf_vs_xgboost_provided__task_A": {
+      "metric": "score_a",
+      "x_file": "auto_benchmark/results/model_results/mami_tabular_model_provided_test/mami_tabular_model_provided_test_predictions.csv",
+      "y_file": "auto_benchmark/results/model_results/mami_tabular_model_provided_test/mami_tabular_model_provided_test_predictions.csv",
+      "n": 1000,
+      "x": 0.7203626103941635,
+      "y": 0.7321250581433982,
+      "delta": -0.011762447749234739,
+      "delta_ci95": [
+        -0.031019427496759466,
+        0.008306465902015208
       ],
-      "note": "SVM-RBF / XGBoost use PaddleOCR-text embeddings: the paper's provided-text rows have no per-sample predictions in the repository"
+      "p_bootstrap_two_sided": 0.24,
+      "mcnemar": {
+        "x_only_correct": 37,
+        "y_only_correct": 47,
+        "p_exact": 0.3261341711919829,
+        "chi2_cc": 0.9642857142857143,
+        "p_chi2_cc": 0.3261094520204862,
+        "acc_x": 0.732,
+        "acc_y": 0.742
+      },
+      "x_model": "SVM-RBF",
+      "y_model": "XGBoost",
+      "x_variant": "provided",
+      "y_variant": "provided"
     },
     "svm_rbf_vs_xgboost_paddleocr__task_A": {
       "metric": "score_a",
@@ -1449,7 +2752,7 @@
       "mcnemar": {
         "x_only_correct": 50,
         "y_only_correct": 41,
-        "p_exact": 0.4018127960698797,
+        "p_exact": 0.4018127960698795,
         "chi2_cc": 0.7032967032967034,
         "p_chi2_cc": 0.4016781664697727,
         "acc_x": 0.739,
@@ -1458,8 +2761,88 @@
       "x_model": "SVM-RBF",
       "y_model": "XGBoost",
       "x_variant": "paddleocr",
-      "y_variant": "paddleocr",
-      "note": "SVM-RBF / XGBoost use PaddleOCR-text embeddings: the paper's provided-text rows have no per-sample predictions in the repository"
+      "y_variant": "paddleocr"
+    },
+    "svm_rbf_provided_vs_paddleocr__task_A": {
+      "metric": "score_a",
+      "x_file": "auto_benchmark/results/model_results/mami_tabular_model_provided_test/mami_tabular_model_provided_test_predictions.csv",
+      "y_file": "auto_benchmark/results/model_results/mami_tabular_model_test/mami_tabular_model_test_predictions.csv",
+      "n": 1000,
+      "x": 0.7203626103941635,
+      "y": 0.7289018655914146,
+      "delta": -0.008539255197251072,
+      "delta_ci95": [
+        -0.025419582851167993,
+        0.008779312871456486
+      ],
+      "p_bootstrap_two_sided": 0.318,
+      "mcnemar": {
+        "x_only_correct": 26,
+        "y_only_correct": 33,
+        "p_exact": 0.43499280512215344,
+        "chi2_cc": 0.6101694915254238,
+        "p_chi2_cc": 0.43472400072864315,
+        "acc_x": 0.732,
+        "acc_y": 0.739
+      },
+      "x_model": "SVM-RBF",
+      "y_model": "SVM-RBF",
+      "x_variant": "provided",
+      "y_variant": "paddleocr"
+    },
+    "svm_rbf_provided_vs_paddleocr__task_B": {
+      "metric": "score_b",
+      "x_file": "auto_benchmark/results/model_results/mami_tabular_model_multiclass_provided_test/mami_tabular_model_multiclass_provided_test_predictions.csv",
+      "y_file": "auto_benchmark/results/model_results/mami_tabular_model_multiclass_test/mami_tabular_model_multiclass_test_predictions.csv",
+      "n": 1000,
+      "x": 0.7321382757400381,
+      "y": 0.7334442368485325,
+      "delta": -0.0013059611084944578,
+      "delta_ci95": [
+        -0.011818083154331267,
+        0.009478634238927232
+      ],
+      "p_bootstrap_two_sided": 0.81,
+      "x_model": "SVM-RBF",
+      "y_model": "SVM-RBF",
+      "x_variant": "provided",
+      "y_variant": "paddleocr"
+    },
+    "svm_rbf_provided_vs_combined__task_B": {
+      "metric": "score_b",
+      "x_file": "auto_benchmark/results/model_results/mami_tabular_model_multiclass_provided_test/mami_tabular_model_multiclass_provided_test_predictions.csv",
+      "y_file": "auto_benchmark/results/model_results/mami_tabular_model_multiclass_combined_test/mami_tabular_model_multiclass_combined_test_predictions.csv",
+      "n": 1000,
+      "x": 0.7321382757400381,
+      "y": 0.7296784714248512,
+      "delta": 0.0024598043151868865,
+      "delta_ci95": [
+        -0.005205419741149206,
+        0.010796641925168054
+      ],
+      "p_bootstrap_two_sided": 0.553,
+      "x_model": "SVM-RBF",
+      "y_model": "SVM-RBF",
+      "x_variant": "provided",
+      "y_variant": "combined"
+    },
+    "svm_rbf_paddleocr_vs_combined__task_B": {
+      "metric": "score_b",
+      "x_file": "auto_benchmark/results/model_results/mami_tabular_model_multiclass_test/mami_tabular_model_multiclass_test_predictions.csv",
+      "y_file": "auto_benchmark/results/model_results/mami_tabular_model_multiclass_combined_test/mami_tabular_model_multiclass_combined_test_predictions.csv",
+      "n": 1000,
+      "x": 0.7334442368485325,
+      "y": 0.7296784714248512,
+      "delta": 0.0037657654236813443,
+      "delta_ci95": [
+        -0.0065024197516992425,
+        0.01402706186201471
+      ],
+      "p_bootstrap_two_sided": 0.464,
+      "x_model": "SVM-RBF",
+      "y_model": "SVM-RBF",
+      "x_variant": "paddleocr",
+      "y_variant": "combined"
     },
     "qwen7b_qlora_vs_qwen7b_zero_shot__task_A": {
       "metric": "score_a",
@@ -1477,7 +2860,7 @@
       "mcnemar": {
         "x_only_correct": 136,
         "y_only_correct": 116,
-        "p_exact": 0.23128430773119596,
+        "p_exact": 0.23128430773119554,
         "chi2_cc": 1.4325396825396826,
         "p_chi2_cc": 0.23135040777413468,
         "acc_x": 0.787,
@@ -1501,7 +2884,7 @@
             0.04899727046720696
           ],
           "p_bootstrap_two_sided": 0.2435,
-          "mcnemar_p_exact": 0.23128430773119596
+          "mcnemar_p_exact": 0.23128430773119554
         },
         {
           "metric": "score_a",
@@ -1639,10 +3022,6 @@
           "p_bootstrap_two_sided": 0.0
         }
       ]
-    },
-    "svm_rbf_provided_vs_paddleocr__task_B": {
-      "computed": false,
-      "reason": "per-sample predictions for the provided-text run (auto_benchmark/results/model_results/mami_tabular_model_multiclass_provided_test/) are not in the repository; only aggregate metrics exist, so no paired test is possible"
     }
   },
   "all_negative": {
@@ -1953,9 +3332,19 @@
         "name": "LLaVA-1.5-7B QLoRA",
         "variant": null,
         "trained": true,
-        "val_score_a": 0.6976301765083845,
-        "test_score_a": 0.6297119158705473,
-        "drop_points": 6.7918260637837236,
+        "val_score_a": 0.8356169979727586,
+        "test_score_a": 0.7144455587963038,
+        "drop_points": 12.117143917645478,
+        "val_complete": true
+      },
+      {
+        "key": "llava_zs",
+        "name": "LLaVA-1.5-7B (Zero-Shot)",
+        "variant": null,
+        "trained": false,
+        "val_score_a": 0.6187680699527537,
+        "test_score_a": 0.5093761056728388,
+        "drop_points": 10.939196427991494,
         "val_complete": true
       },
       {
@@ -2013,9 +3402,9 @@
         "name": "KNN",
         "variant": "provided",
         "trained": true,
-        "val_score_a": 0.813897,
-        "test_score_a": 0.636727,
-        "drop_points": 17.716999999999995,
+        "val_score_a": 0.8138965928992999,
+        "test_score_a": 0.6367269094541821,
+        "drop_points": 17.716968344511784,
         "val_complete": true
       },
       {
@@ -2033,9 +3422,9 @@
         "name": "KNN",
         "variant": "combined",
         "trained": true,
-        "val_score_a": 0.822153,
-        "test_score_a": 0.647427,
-        "drop_points": 17.472600000000003,
+        "val_score_a": 0.8221532717266908,
+        "test_score_a": 0.6474270776004403,
+        "drop_points": 17.472619412625058,
         "val_complete": true
       },
       {
@@ -2043,9 +3432,9 @@
         "name": "Logistic Regression",
         "variant": "provided",
         "trained": true,
-        "val_score_a": 0.821942,
-        "test_score_a": 0.703751,
-        "drop_points": 11.819099999999993,
+        "val_score_a": 0.8219423093082159,
+        "test_score_a": 0.7037509685064491,
+        "drop_points": 11.819134080176674,
         "val_complete": true
       },
       {
@@ -2063,9 +3452,9 @@
         "name": "Logistic Regression",
         "variant": "combined",
         "trained": true,
-        "val_score_a": 0.820991,
-        "test_score_a": 0.700665,
-        "drop_points": 12.032600000000004,
+        "val_score_a": 0.8209912285701999,
+        "test_score_a": 0.7006646912622251,
+        "drop_points": 12.032653730797483,
         "val_complete": true
       },
       {
@@ -2073,9 +3462,9 @@
         "name": "SGD Classifier",
         "variant": "provided",
         "trained": true,
-        "val_score_a": 0.797,
-        "test_score_a": 0.706621,
-        "drop_points": 9.037899999999999,
+        "val_score_a": 0.7969997969997971,
+        "test_score_a": 0.7066207965708604,
+        "drop_points": 9.037900042893664,
         "val_complete": true
       },
       {
@@ -2093,9 +3482,9 @@
         "name": "SGD Classifier",
         "variant": "combined",
         "trained": true,
-        "val_score_a": 0.813993,
-        "test_score_a": 0.694407,
-        "drop_points": 11.958599999999997,
+        "val_score_a": 0.8139933037589353,
+        "test_score_a": 0.6944068102433167,
+        "drop_points": 11.958649351561856,
         "val_complete": true
       },
       {
@@ -2103,9 +3492,9 @@
         "name": "Ridge Classifier",
         "variant": "provided",
         "trained": true,
-        "val_score_a": 0.847998,
-        "test_score_a": 0.720139,
-        "drop_points": 12.785900000000005,
+        "val_score_a": 0.8479975679610874,
+        "test_score_a": 0.7201388693818398,
+        "drop_points": 12.785869857924759,
         "val_complete": true
       },
       {
@@ -2123,9 +3512,9 @@
         "name": "Ridge Classifier",
         "variant": "combined",
         "trained": true,
-        "val_score_a": 0.838981,
-        "test_score_a": 0.70851,
-        "drop_points": 13.0471,
+        "val_score_a": 0.8389805166425137,
+        "test_score_a": 0.7085099425273547,
+        "drop_points": 13.047057411515905,
         "val_complete": true
       },
       {
@@ -2133,9 +3522,9 @@
         "name": "Perceptron",
         "variant": "provided",
         "trained": true,
-        "val_score_a": 0.805825,
-        "test_score_a": 0.699331,
-        "drop_points": 10.649399999999998,
+        "val_score_a": 0.8058252427184467,
+        "test_score_a": 0.6993313503767722,
+        "drop_points": 10.649389234167451,
         "val_complete": true
       },
       {
@@ -2153,9 +3542,9 @@
         "name": "Perceptron",
         "variant": "combined",
         "trained": true,
-        "val_score_a": 0.800976,
-        "test_score_a": 0.69126,
-        "drop_points": 10.971600000000004,
+        "val_score_a": 0.8009759180860885,
+        "test_score_a": 0.6912601678837808,
+        "drop_points": 10.971575020230773,
         "val_complete": true
       },
       {
@@ -2163,9 +3552,9 @@
         "name": "Passive-Aggressive",
         "variant": "provided",
         "trained": true,
-        "val_score_a": 0.780995,
-        "test_score_a": 0.707847,
-        "drop_points": 7.314799999999999,
+        "val_score_a": 0.7809945248631216,
+        "test_score_a": 0.7078471431476736,
+        "drop_points": 7.314738171544799,
         "val_complete": true
       },
       {
@@ -2183,9 +3572,9 @@
         "name": "Passive-Aggressive",
         "variant": "combined",
         "trained": true,
-        "val_score_a": 0.782982,
-        "test_score_a": 0.689722,
-        "drop_points": 9.326,
+        "val_score_a": 0.7829824215761477,
+        "test_score_a": 0.6897223635709233,
+        "drop_points": 9.326005800522442,
         "val_complete": true
       },
       {
@@ -2193,9 +3582,9 @@
         "name": "Linear Discriminant Analysis",
         "variant": "provided",
         "trained": true,
-        "val_score_a": 0.84399,
-        "test_score_a": 0.727972,
-        "drop_points": 11.601800000000006,
+        "val_score_a": 0.8439900153609832,
+        "test_score_a": 0.7279719582696524,
+        "drop_points": 11.601805709133073,
         "val_complete": true
       },
       {
@@ -2213,9 +3602,9 @@
         "name": "Linear Discriminant Analysis",
         "variant": "combined",
         "trained": true,
-        "val_score_a": 0.838999,
-        "test_score_a": 0.707842,
-        "drop_points": 13.115700000000007,
+        "val_score_a": 0.8389985509869589,
+        "test_score_a": 0.7078415332476335,
+        "drop_points": 13.115701773932532,
         "val_complete": true
       },
       {
@@ -2223,9 +3612,9 @@
         "name": "Linear SVC",
         "variant": "provided",
         "trained": true,
-        "val_score_a": 0.815997,
-        "test_score_a": 0.703053,
-        "drop_points": 11.294399999999992,
+        "val_score_a": 0.8159970559528953,
+        "test_score_a": 0.7030533590271779,
+        "drop_points": 11.294369692571738,
         "val_complete": true
       },
       {
@@ -2243,9 +3632,9 @@
         "name": "Linear SVC",
         "variant": "combined",
         "trained": true,
-        "val_score_a": 0.820978,
-        "test_score_a": 0.702497,
-        "drop_points": 11.848099999999995,
+        "val_score_a": 0.8209783383789437,
+        "test_score_a": 0.7024974555703437,
+        "drop_points": 11.848088280860003,
         "val_complete": true
       },
       {
@@ -2253,9 +3642,9 @@
         "name": "SVM-RBF",
         "variant": "provided",
         "trained": true,
-        "val_score_a": 0.879,
-        "test_score_a": 0.720363,
-        "drop_points": 15.863700000000003,
+        "val_score_a": 0.878999878999879,
+        "test_score_a": 0.7203626103941635,
+        "drop_points": 15.863726860571548,
         "val_complete": true
       },
       {
@@ -2273,9 +3662,9 @@
         "name": "SVM-RBF",
         "variant": "combined",
         "trained": true,
-        "val_score_a": 0.876,
-        "test_score_a": 0.716121,
-        "drop_points": 15.9879,
+        "val_score_a": 0.8759995039980161,
+        "test_score_a": 0.7161206790896169,
+        "drop_points": 15.987882490839922,
         "val_complete": true
       },
       {
@@ -2283,9 +3672,9 @@
         "name": "MLP",
         "variant": "provided",
         "trained": true,
-        "val_score_a": 0.860977,
-        "test_score_a": 0.718515,
-        "drop_points": 14.246199999999998,
+        "val_score_a": 0.8609765050293501,
+        "test_score_a": 0.7185149638899363,
+        "drop_points": 14.246154113941378,
         "val_complete": true
       },
       {
@@ -2303,9 +3692,9 @@
         "name": "MLP",
         "variant": "combined",
         "trained": true,
-        "val_score_a": 0.852988,
-        "test_score_a": 0.721524,
-        "drop_points": 13.146399999999991,
+        "val_score_a": 0.8529880920354548,
+        "test_score_a": 0.7215242946585857,
+        "drop_points": 13.146379737686908,
         "val_complete": true
       },
       {
@@ -2313,9 +3702,9 @@
         "name": "Extra Tree",
         "variant": "provided",
         "trained": true,
-        "val_score_a": 0.638982,
-        "test_score_a": 0.592188,
-        "drop_points": 4.6794,
+        "val_score_a": 0.6389823101331966,
+        "test_score_a": 0.5921875814474991,
+        "drop_points": 4.679472868569756,
         "val_complete": true
       },
       {
@@ -2333,9 +3722,9 @@
         "name": "Extra Tree",
         "variant": "combined",
         "trained": true,
-        "val_score_a": 0.624955,
-        "test_score_a": 0.608188,
-        "drop_points": 1.6767000000000087,
+        "val_score_a": 0.6249546195089606,
+        "test_score_a": 0.60818826252592,
+        "drop_points": 1.6766356983040631,
         "val_complete": true
       },
       {
@@ -2343,9 +3732,9 @@
         "name": "Bernoulli NB",
         "variant": "provided",
         "trained": true,
-        "val_score_a": 0.807827,
-        "test_score_a": 0.691147,
-        "drop_points": 11.668000000000001,
+        "val_score_a": 0.8078270443399059,
+        "test_score_a": 0.6911467637189268,
+        "drop_points": 11.668028062097912,
         "val_complete": true
       },
       {
@@ -2363,9 +3752,9 @@
         "name": "Bernoulli NB",
         "variant": "combined",
         "trained": true,
-        "val_score_a": 0.803773,
-        "test_score_a": 0.704654,
-        "drop_points": 9.911899999999996,
+        "val_score_a": 0.8037731617750119,
+        "test_score_a": 0.7046539875871479,
+        "drop_points": 9.911917418786398,
         "val_complete": true
       },
       {
@@ -2373,9 +3762,9 @@
         "name": "Gaussian NB",
         "variant": "provided",
         "trained": true,
-        "val_score_a": 0.802564,
-        "test_score_a": 0.692165,
-        "drop_points": 11.039900000000003,
+        "val_score_a": 0.8025638635746364,
+        "test_score_a": 0.6921646479368749,
+        "drop_points": 11.039921563776145,
         "val_complete": true
       },
       {
@@ -2393,9 +3782,9 @@
         "name": "Gaussian NB",
         "variant": "combined",
         "trained": true,
-        "val_score_a": 0.80273,
-        "test_score_a": 0.689434,
-        "drop_points": 11.329600000000006,
+        "val_score_a": 0.802729937284142,
+        "test_score_a": 0.6894341741615507,
+        "drop_points": 11.329576312259126,
         "val_complete": true
       },
       {
@@ -2403,9 +3792,9 @@
         "name": "Decision Tree",
         "variant": "provided",
         "trained": true,
-        "val_score_a": 0.72688,
-        "test_score_a": 0.678736,
-        "drop_points": 4.8143999999999965,
+        "val_score_a": 0.7268795538832625,
+        "test_score_a": 0.6787364174637257,
+        "drop_points": 4.8143136419536825,
         "val_complete": true
       },
       {
@@ -2423,9 +3812,9 @@
         "name": "Decision Tree",
         "variant": "combined",
         "trained": true,
-        "val_score_a": 0.69684,
-        "test_score_a": 0.654516,
-        "drop_points": 4.232400000000003,
+        "val_score_a": 0.6968396281632984,
+        "test_score_a": 0.6545156033594536,
+        "drop_points": 4.232402480384478,
         "val_complete": true
       },
       {
@@ -2433,9 +3822,9 @@
         "name": "Random Forest",
         "variant": "provided",
         "trained": true,
-        "val_score_a": 0.831644,
-        "test_score_a": 0.731695,
-        "drop_points": 9.994900000000007,
+        "val_score_a": 0.831643758192335,
+        "test_score_a": 0.7316954074683251,
+        "drop_points": 9.994835072400999,
         "val_complete": true
       },
       {
@@ -2453,9 +3842,9 @@
         "name": "Random Forest",
         "variant": "combined",
         "trained": true,
-        "val_score_a": 0.837594,
-        "test_score_a": 0.719708,
-        "drop_points": 11.788599999999994,
+        "val_score_a": 0.8375939849624061,
+        "test_score_a": 0.7197078366391321,
+        "drop_points": 11.788614832327404,
         "val_complete": true
       },
       {
@@ -2463,9 +3852,9 @@
         "name": "HistGB",
         "variant": "provided",
         "trained": true,
-        "val_score_a": 0.852935,
-        "test_score_a": 0.728238,
-        "drop_points": 12.469699999999994,
+        "val_score_a": 0.8529351443986799,
+        "test_score_a": 0.7282379511015735,
+        "drop_points": 12.469719329710639,
         "val_complete": true
       },
       {
@@ -2483,9 +3872,9 @@
         "name": "HistGB",
         "variant": "combined",
         "trained": true,
-        "val_score_a": 0.850988,
-        "test_score_a": 0.718983,
-        "drop_points": 13.200499999999993,
+        "val_score_a": 0.8509879300223318,
+        "test_score_a": 0.7189830099209407,
+        "drop_points": 13.200492010139108,
         "val_complete": true
       },
       {
@@ -2493,9 +3882,9 @@
         "name": "Gradient Boosting",
         "variant": "provided",
         "trained": true,
-        "val_score_a": 0.849971,
-        "test_score_a": 0.720559,
-        "drop_points": 12.94120000000001,
+        "val_score_a": 0.8499705942364704,
+        "test_score_a": 0.7205590075763046,
+        "drop_points": 12.941158666016573,
         "val_complete": true
       },
       {
@@ -2514,8 +3903,8 @@
         "variant": "combined",
         "trained": true,
         "val_score_a": 0.844,
-        "test_score_a": 0.716868,
-        "drop_points": 12.713200000000002,
+        "test_score_a": 0.7168680803760327,
+        "drop_points": 12.713191962396731,
         "val_complete": true
       },
       {
@@ -2523,9 +3912,9 @@
         "name": "XGBoost",
         "variant": "provided",
         "trained": true,
-        "val_score_a": 0.847951,
-        "test_score_a": 0.732125,
-        "drop_points": 11.5826,
+        "val_score_a": 0.8479507360384764,
+        "test_score_a": 0.7321250581433982,
+        "drop_points": 11.582567789507813,
         "val_complete": true
       },
       {
@@ -2543,9 +3932,9 @@
         "name": "XGBoost",
         "variant": "combined",
         "trained": true,
-        "val_score_a": 0.83999,
-        "test_score_a": 0.712689,
-        "drop_points": 12.7301,
+        "val_score_a": 0.839989759344598,
+        "test_score_a": 0.7126890114516936,
+        "drop_points": 12.730074789290436,
         "val_complete": true
       },
       {
@@ -2553,9 +3942,9 @@
         "name": "LightGBM",
         "variant": "provided",
         "trained": true,
-        "val_score_a": 0.850957,
-        "test_score_a": 0.728462,
-        "drop_points": 12.24949999999999,
+        "val_score_a": 0.8509569265517735,
+        "test_score_a": 0.7284618769838669,
+        "drop_points": 12.249504956790657,
         "val_complete": true
       },
       {
@@ -2573,9 +3962,9 @@
         "name": "LightGBM",
         "variant": "combined",
         "trained": true,
-        "val_score_a": 0.84,
-        "test_score_a": 0.712259,
-        "drop_points": 12.774099999999999,
+        "val_score_a": 0.8399999999999999,
+        "test_score_a": 0.712259016926676,
+        "drop_points": 12.774098307332382,
         "val_complete": true
       },
       {
@@ -2583,9 +3972,9 @@
         "name": "Extra Trees",
         "variant": "provided",
         "trained": true,
-        "val_score_a": 0.824613,
-        "test_score_a": 0.724887,
-        "drop_points": 9.972600000000009,
+        "val_score_a": 0.8246125691652861,
+        "test_score_a": 0.7248871623662186,
+        "drop_points": 9.97254067990675,
         "val_complete": true
       },
       {
@@ -2603,9 +3992,9 @@
         "name": "Extra Trees",
         "variant": "combined",
         "trained": true,
-        "val_score_a": 0.839792,
-        "test_score_a": 0.724216,
-        "drop_points": 11.5576,
+        "val_score_a": 0.8397923709127029,
+        "test_score_a": 0.7242162802950475,
+        "drop_points": 11.55760906176554,
         "val_complete": true
       },
       {
@@ -2613,9 +4002,9 @@
         "name": "AdaBoost",
         "variant": "provided",
         "trained": true,
-        "val_score_a": 0.819,
-        "test_score_a": 0.692836,
-        "drop_points": 12.616399999999995,
+        "val_score_a": 0.8189998189998189,
+        "test_score_a": 0.6928359983715102,
+        "drop_points": 12.616382062830866,
         "val_complete": true
       },
       {
@@ -2633,9 +4022,9 @@
         "name": "AdaBoost",
         "variant": "combined",
         "trained": true,
-        "val_score_a": 0.804984,
-        "test_score_a": 0.686501,
-        "drop_points": 11.8483,
+        "val_score_a": 0.8049842037205013,
+        "test_score_a": 0.6865012400272733,
+        "drop_points": 11.848296369322798,
         "val_complete": true
       },
       {
@@ -2643,9 +4032,9 @@
         "name": "Bagging Classifier",
         "variant": "provided",
         "trained": true,
-        "val_score_a": 0.792175,
-        "test_score_a": 0.701453,
-        "drop_points": 9.072199999999997,
+        "val_score_a": 0.7921751431431351,
+        "test_score_a": 0.7014529626492356,
+        "drop_points": 9.072218049389946,
         "val_complete": true
       },
       {
@@ -2663,42 +4052,42 @@
         "name": "Bagging Classifier",
         "variant": "combined",
         "trained": true,
-        "val_score_a": 0.785859,
-        "test_score_a": 0.721693,
-        "drop_points": 6.4165999999999945,
+        "val_score_a": 0.7858588417677805,
+        "test_score_a": 0.7216934397577619,
+        "drop_points": 6.4165402010018635,
         "val_complete": true
       }
     ],
     "trained_paper_rows": {
       "n": 27,
-      "min": 4.6794,
-      "max": 17.716999999999995,
-      "mean": 11.497126262117929,
+      "min": 4.679472868569756,
+      "max": 17.716968344511784,
+      "mean": 11.694349843756832,
       "min_model": "Extra Tree",
       "max_model": "KNN",
       "val_score_a_range": [
-        0.638982,
+        0.6389823101331966,
         0.8878979595815841
       ],
       "test_score_a_range": [
-        0.592188,
+        0.5921875814474991,
         0.7694111133256447
       ]
     },
     "ml_provided": {
       "n": 22,
-      "min": 4.6794,
-      "max": 17.716999999999995,
-      "mean": 11.155954545454543,
+      "min": 4.679472868569756,
+      "max": 17.716968344511784,
+      "mean": 11.155941765926753,
       "min_model": "Extra Tree",
       "max_model": "KNN",
       "val_score_a_range": [
-        0.638982,
-        0.879
+        0.6389823101331966,
+        0.878999878999879
       ],
       "test_score_a_range": [
-        0.592188,
-        0.732125
+        0.5921875814474991,
+        0.7321250581433982
       ]
     },
     "ml_paddleocr": {
@@ -2719,17 +4108,17 @@
     },
     "finetuned_vlm_clip": {
       "n": 5,
-      "min": 6.7918260637837236,
+      "min": 11.848684625593942,
       "max": 17.593633941580975,
-      "mean": 12.998281815436815,
-      "min_model": "LLaVA-1.5-7B QLoRA",
+      "mean": 14.063345386209164,
+      "min_model": "Qwen2-VL-7B QLoRA",
       "max_model": "Qwen2-VL-2B QLoRA",
       "val_score_a_range": [
-        0.6976301765083845,
+        0.8356169979727586,
         0.8878979595815841
       ],
       "test_score_a_range": [
-        0.6297119158705473,
+        0.683358887232676,
         0.7694111133256447
       ]
     },
@@ -2749,6 +4138,12 @@
       {
         "name": "Qwen2-VL-2B (Zero-Shot)",
         "drop_points": 1.449813862701399,
+        "drops": true,
+        "val_complete": true
+      },
+      {
+        "name": "LLaVA-1.5-7B (Zero-Shot)",
+        "drop_points": 10.939196427991494,
         "drops": true,
         "val_complete": true
       },
@@ -2773,122 +4168,160 @@
     ]
   },
   "inputs_sha256": {
-    "auto_benchmark/config/data/mami_pre_extracted.yaml": "6df016cdafdea094ce70930d4e2dd1135484c3100b2360f1a22122262b7e7aca",
-    "auto_benchmark/config/data/mami_pre_extracted_multiclass.yaml": "eea0f372237f37d04693086b0752f9b23127e0a9c1f5430382602bf9af6e498a",
-    "auto_benchmark/config/data/mami_pre_extracted_multiclass_test.yaml": "17f7a4f5ab3f5efbc34467ab8c8fd50f0d54f7cfd27c76df82cbbd0937a33907",
-    "auto_benchmark/config/data/mami_pre_extracted_test.yaml": "20a98a56f2eb0b0dc69fcc4f95ebd62c6358d18c95cca53f84b1c4a031d2323f",
-    "auto_benchmark/config/model/mami_tabular_model.yaml": "bc745ebfd83c8d95ac766d94496e8e65635b69e7daba8038a9b3e57849012127",
-    "auto_benchmark/config/model/mami_tabular_model_multiclass.yaml": "eda96e6c35bf9f26d659c58758d53e4ecb8a9920067750b4ec72ec1665d7dd83",
-    "auto_benchmark/config/model/mami_tabular_model_multiclass_test.yaml": "a305f8007701e5ae5d3d7dadcf4d1e090d04c5c55926c55c52b9a37accc001d6",
-    "auto_benchmark/config/model/mami_tabular_model_test.yaml": "de2a69266e3c8602ee9836d2cc49273468097840ee6473f1a91baee0895e89d5",
-    "auto_benchmark/results/model_results/mami_tabular_model/mami_tabular_model_predictions.csv": "a215486862d18e53821f068acd3a5a7f54f5c5804e1d71818c74ac4e8a8a8c13",
-    "auto_benchmark/results/model_results/mami_tabular_model_multiclass/mami_tabular_model_multiclass_predictions.csv": "e3abc06873494ab66572382fbe1b347e85a917b147b9091e0e19bda5b2f7fecb",
-    "auto_benchmark/results/model_results/mami_tabular_model_multiclass_test/mami_tabular_model_multiclass_test_predictions.csv": "b25914d3a790999d19d4e64ce6ad9fb9f9caa13797bcb2a300c77b916ccdee96",
-    "auto_benchmark/results/model_results/mami_tabular_model_test/mami_tabular_model_test_predictions.csv": "ebae520a3aa21e9190ecba308c896233dbfa297d97372b597b797b6bcf9300e6",
-    "results/embeddings/test_vit_l_14_quickgelu_ocr_paddleocr.npz": "3c6a894c363e10d53642356841bbc8852e4d60850b28ba1672dedab738d50bff",
-    "results/embeddings/validation_vit_l_14_quickgelu_ocr_paddleocr.npz": "3f79c6127024c5a078076baab4429ee9b76765fc44a17422ae6486b74027acbb",
-    "results/test/clip_test_finetuned_multiclass_vit_b_32_quickgelu_seed1.json": "785c1c9d96f0c106f091239c835524ab054dcdc35fd67ead48bf5a9ec65add04",
-    "results/test/clip_test_finetuned_multiclass_vit_b_32_quickgelu_seed2.json": "30ff40f39404e0d9a680e3bc86aaf4ebfe1751ca4d948c3c618e7a36a2d8d8a7",
-    "results/test/clip_test_finetuned_multiclass_vit_b_32_quickgelu_seed3.json": "6ae9629bf89d246b87de28a9488e88fd665b35272310f84fafde2db51e8ebb46",
-    "results/test/clip_test_finetuned_multiclass_vit_l_14_quickgelu_seed1.json": "e3b6245cc3e156bd9355fe12af189e0f69415ad80820ccd353a40203fb9ed0b9",
-    "results/test/clip_test_finetuned_multiclass_vit_l_14_quickgelu_seed2.json": "b29365ec9a944ee4757f04be5811d674bf58c54f54f917ab9e92532fd3c1946a",
-    "results/test/clip_test_finetuned_multiclass_vit_l_14_quickgelu_seed3.json": "41fdb0437b02a22141d4d7467e80daaf4897c65c3aa10e7f40dcf17ca2cc15c5",
-    "results/test/clip_test_finetuned_singleclass_vit_b_32_quickgelu_seed1.json": "547b83883433ed28708c713cd605df857ea620a990b4c1942a2f5a1a95762c0f",
-    "results/test/clip_test_finetuned_singleclass_vit_b_32_quickgelu_seed2.json": "d9d0d2bd03a0209a5009e2c2d9c9ed8e133e725679e7544256ae494430c1d988",
-    "results/test/clip_test_finetuned_singleclass_vit_b_32_quickgelu_seed3.json": "ae158358dd9c63dd5cb09bf121d8de1bfb573e3d069f3a6075abb9cb1778c24e",
-    "results/test/clip_test_finetuned_singleclass_vit_l_14_quickgelu_seed1.json": "686dbb182b801be277cf87aa5a40cc188b8238ed86682155e092e53bbba91766",
-    "results/test/clip_test_finetuned_singleclass_vit_l_14_quickgelu_seed2.json": "e2f5f494199d49c19a96adf0497b34ade39fce31e37dcf832035c7f57f48ef2c",
-    "results/test/clip_test_finetuned_singleclass_vit_l_14_quickgelu_seed3.json": "a003abe319ba7688bce1d365ad6a43995e2b0b399e6739a1cfe689b1c38e3465",
-    "results/test/clip_test_multiclass_vit_b_32_quickgelu.json": "0d1133e2493fbb3376a23fb67144e9b347dd3bcd9591765d5926c041a4b042eb",
-    "results/test/clip_test_multiclass_vit_l_14_quickgelu.json": "922f543eb18935be597a09fc8dbd71d7513f3e30f5d2c72311faf0cf63164bc1",
-    "results/test/clip_test_vit_b_32_quickgelu.json": "86c327298f03217e067efd6171e7eb32ecdf0e4634bceca465549b65fc3d5004",
-    "results/test/clip_test_vit_l_14_quickgelu.json": "53f14da5c9e72659eddca9d1461b8aa162f162d05e0c1910fbca57e398aa4d6f",
-    "results/test/gemini_test.json": "855ed1bde64076bf409d38120524a3dacaa563d6a1384ba6aa422f8826fc67db",
-    "results/test/gemini_test_multiclass.json": "c722f660622fbd5a7d6d7884e6a9afeeabb9a03ab303494979299c3b95bb93a6",
-    "results/test/llava_test_llava_1_5_7b_hf.json": "c20016d99b6bbb5b4619e4f25207cfc25c0953b992678f94460141534c751a62",
-    "results/test/llava_test_llava_1_5_7b_hf_finetuned.json": "f1c539864c51d69980cd0eeecdeb8164809c7fadf7a617826a2e005afbcf0c14",
-    "results/test/llava_test_llava_1_5_7b_hf_multiclass.json": "6bd759767983aba9042811f42b1e2ab279c28fc29d3f9bcbcd96aa4fcfc3c5c1",
-    "results/test/llava_test_llava_1_5_7b_hf_multiclass_finetuned.json": "506acdfb5a9dc4b22d9d3187ef36f6fbf69c8c30b4976164912d67185b1235d1",
-    "results/test/qwen2vl_test_qwen2_vl_2b_instruct.json": "4f6ff86ebdafbd235c100e86cf28ea7e5d83359a6e7110fb5e5a963f1c71e63d",
-    "results/test/qwen2vl_test_qwen2_vl_2b_instruct_finetuned_seed1.json": "2f397b84349d959408dda7665f5bf004f62a6c9150787cb6cc195c8a16ec0d87",
-    "results/test/qwen2vl_test_qwen2_vl_2b_instruct_finetuned_seed2.json": "1bac813d78bafa04be40dbcaef73239791631bf0bee5e2e69daf1a9a12865db3",
-    "results/test/qwen2vl_test_qwen2_vl_2b_instruct_finetuned_seed3.json": "d95f6fe79d2d811dc3c30582426e9daff174380a2836a4a40138ac9ceb6d1963",
-    "results/test/qwen2vl_test_qwen2_vl_2b_instruct_multiclass.json": "ca79c05ad0ccf03e193ab64621f7a02a50c0d599b390d319da6a75678107106a",
-    "results/test/qwen2vl_test_qwen2_vl_2b_instruct_multiclass_finetuned_seed1.json": "0b57c8f92446daf45a688c8bf8693ba83c429e0c1f48c8a4c254069085c061c4",
-    "results/test/qwen2vl_test_qwen2_vl_2b_instruct_multiclass_finetuned_seed2.json": "1f7015d8671b7dab73a625f2aab6324b8b5ba36bc8bfc041693a6185aeffc6f0",
-    "results/test/qwen2vl_test_qwen2_vl_2b_instruct_multiclass_finetuned_seed3.json": "87c3cdf65213e0f663c8d374dd4df2fb01b7e7a63062871e67ca93682a3caa2c",
-    "results/test/qwen2vl_test_qwen2_vl_2b_instruct_multiclass_finetuned_seed4.json": "b87781ab940943dc029d0713561112a596f65b3c59e382a6e967cfd0bcdbe1ab",
-    "results/test/qwen2vl_test_qwen2_vl_2b_instruct_multiclass_finetuned_seed5.json": "80f3a5527f1ab3ba085d8198f2b13f4ee60f72c531c129e5b414d28e4e03b759",
-    "results/test/qwen2vl_test_qwen2_vl_7b_instruct.json": "75b779539d2afb2f2049ffa03911a8dcd46b51aae2290225380a050b6a67399c",
-    "results/test/qwen2vl_test_qwen2_vl_7b_instruct_finetuned_seed1.json": "8c0b1df7ff7bc522b0093800c9adc7abe4738d86cd01fe9af15837db6feb748a",
-    "results/test/qwen2vl_test_qwen2_vl_7b_instruct_finetuned_seed2.json": "553c67d52b443bce8540526f3aa4f00f01dd9c57470c3a299e0ab551431d98ff",
-    "results/test/qwen2vl_test_qwen2_vl_7b_instruct_finetuned_seed3.json": "03aeffe15450e8eba239b7b0efeaffbe97f5ebe3066149a9e234bb51e167f3cb",
-    "results/test/qwen2vl_test_qwen2_vl_7b_instruct_finetuned_seed4.json": "f1d925b82ba9a6b6ee60b6e6a06b9fc241085f8b17e19c2866726351326a5a74",
-    "results/test/qwen2vl_test_qwen2_vl_7b_instruct_multiclass.json": "484d8e54ab13bb8eb9d366fcf2405034ea5941ab76d8fe31381795e4f9ed7cf5",
-    "results/test/qwen2vl_test_qwen2_vl_7b_instruct_multiclass_finetuned_seed1.json": "ca361ae7d36b296644176078fafc1e2a887145ec80f00bea6c6cbb1ffeb3a273",
-    "results/test/qwen2vl_test_qwen2_vl_7b_instruct_multiclass_finetuned_seed2.json": "7f125a8deb124a965a24036895efc4c70c1da5404b69e5f4b0582a41f764078b",
-    "results/test/qwen2vl_test_qwen2_vl_7b_instruct_multiclass_finetuned_seed3.json": "498e096071085f3f244a57c74a7a5a91b9799c217ea727648c747a0eaca2bcb8",
-    "results/test/qwen2vl_test_qwen2_vl_7b_instruct_multiclass_finetuned_seed4.json": "c0244e4390e47d4591305c636f994cdb81a0582fbe5e6bca59e713ebda4e203b",
-    "results/test/qwen2vl_test_qwen2_vl_7b_instruct_multiclass_finetuned_seed5.json": "36e5550d8c7fa0f5d148a37aea41926b9ba79b5bb61c5c6c93de5a7c1720fb0a",
-    "results/test/tabular_combined_binary.json": "5cec97ba138dddd49db4f50c6fbda9f055763a4e886a080cfabfedc586dfcc78",
-    "results/test/tabular_combined_multiclass_mami.json": "6ecfc7f5e5dcf0b084c7f3757a96389889e443053692048674f395868254aa9c",
-    "results/test/tabular_paddleocr_binary.json": "5662d54c0f1268c6c3887c1812ba157f24948b995e88a3084e4fef71de3fcbdf",
-    "results/test/tabular_paddleocr_multiclass_mami.json": "c51396eb91069fec58bd5ac94feb9406b4719df476bbe66e19f46a1725f01326",
-    "results/test/tabular_provided_binary.json": "149bd12156600f2a8b40c72c38e571b0ee004833df3b457871d32324a7c8f9ea",
-    "results/test/tabular_provided_multiclass_mami.json": "af25a1164399516e6dbfb0d8ae0e77aba7b91e197a12ab4fbad5d3f34126e6c1",
-    "results/test/visualbert_test.json": "9922e996046dfbf7f037a6e797c0343ed57906ea0cfd01d9660921c451036021",
-    "results/test/visualbert_test_multiclass.json": "fd421631218e6fc23897a1b465fc8c8b649f0c9300cdff1351d1869ab3ac1b1f",
+    "auto_benchmark/config/data/mami_pre_extracted.yaml": "d3a3dd393acfd79dc682147b8fc83341843c723cd1fd7db746cd7b77236c9bb4",
+    "auto_benchmark/config/data/mami_pre_extracted_combined.yaml": "37afba4e2ff9d24c61016fca84577d6ef5e140ec98f2bc65938685cf2fd0034e",
+    "auto_benchmark/config/data/mami_pre_extracted_combined_test.yaml": "611e9b16302d4aff93636d00291efb251a3ebe18e11d5d14f12ca5ff32b7f999",
+    "auto_benchmark/config/data/mami_pre_extracted_multiclass.yaml": "83388d9153b8ce7bd61c147ad91f08ed5467734a7be9c78aed7d869cf604888a",
+    "auto_benchmark/config/data/mami_pre_extracted_multiclass_combined.yaml": "3be6dddf9a4216024b8b284b2e4a5884fd573e5b768dd5cb18fc7049c203f5ae",
+    "auto_benchmark/config/data/mami_pre_extracted_multiclass_combined_test.yaml": "722afa292f16fc57cc081763be70826bfab4a6b624cd60597d038cb66217c76d",
+    "auto_benchmark/config/data/mami_pre_extracted_multiclass_provided.yaml": "2699f9f8be0634ae304fb6cf8ae4498d4e1acce1fda1032e1ccd158e0f5b1447",
+    "auto_benchmark/config/data/mami_pre_extracted_multiclass_provided_test.yaml": "2892100b3945af1dc2644f429efe29c535704edd9d1fea13a7582cde194b2f03",
+    "auto_benchmark/config/data/mami_pre_extracted_multiclass_test.yaml": "0c7f7994daa09942395a63b524f98fec0076964b3955dba0af1b744b0baa89ef",
+    "auto_benchmark/config/data/mami_pre_extracted_provided.yaml": "8f7a77ed974b190bba882fc177e2d4de503d284380455b00637cf336d76f252d",
+    "auto_benchmark/config/data/mami_pre_extracted_provided_test.yaml": "a832a0d515eddf909268d7a3bd5bb4d66665bc5fb2e7b21dda704f5d528ad94d",
+    "auto_benchmark/config/data/mami_pre_extracted_test.yaml": "19af123414fa0d53c03908ad968fa9790381389d9f433722317b3189c2bd895f",
+    "auto_benchmark/config/model/mami_tabular_model.yaml": "a47d72a60c76fd08d45f9bb397ec0c4b8c82a6a9299e55b75f3f065e4916b129",
+    "auto_benchmark/config/model/mami_tabular_model_combined.yaml": "207e3554be51171167f095b0615a5db93010d72c17df505460c2138bf93bffe3",
+    "auto_benchmark/config/model/mami_tabular_model_combined_test.yaml": "519e669696e19c75f93ec23127fb4c813f36b191712d08d3e9875b80d29b549d",
+    "auto_benchmark/config/model/mami_tabular_model_multiclass.yaml": "8acc3c1ce03330834b16599a4fb4c86bec467a19522b62295bcb7cafc1b51fa3",
+    "auto_benchmark/config/model/mami_tabular_model_multiclass_combined.yaml": "ec0e1f3c4bfd3a4c313de5ebfc39c5b3a13ca8a9fbe9afd098c37e9ba6e5705b",
+    "auto_benchmark/config/model/mami_tabular_model_multiclass_combined_test.yaml": "1d60f0f27cbe35e93c8beb1afdc8dfb7c20850841cd8fe234538254afa03fea5",
+    "auto_benchmark/config/model/mami_tabular_model_multiclass_provided.yaml": "28ead9c16e6cbc46670ece73400f9c4400f0433d3705ebbe312c54f02080b8ef",
+    "auto_benchmark/config/model/mami_tabular_model_multiclass_provided_test.yaml": "4c32a67c4782e74b036778bcafb1de899377ea03c2c38d682baec6ba324c3f1c",
+    "auto_benchmark/config/model/mami_tabular_model_multiclass_test.yaml": "c3820200d5b19367924fd5d562053aaafa8da3b8b070475479c4f279f6fc60e5",
+    "auto_benchmark/config/model/mami_tabular_model_provided.yaml": "7896bbecde564fdc3c617485b9341919c75d19f2841b35d7cc5168c7f04e37cb",
+    "auto_benchmark/config/model/mami_tabular_model_provided_test.yaml": "c5913e6dbf582eb8b0a0e1d54fc2207e35edc4991d7ed9e92de8223708f03f53",
+    "auto_benchmark/config/model/mami_tabular_model_test.yaml": "21b05e10d99dd4b3821fef35c2eb54164a57f8ee5a47ee531b56063bde6ff950",
+    "auto_benchmark/results/model_results/mami_tabular_model/mami_tabular_model_predictions.csv": "e82c78d4dc74158cf2157980e09eadfecbc9d98be8b382eeb70ad929c6d75f9e",
+    "auto_benchmark/results/model_results/mami_tabular_model_combined/mami_tabular_model_combined_predictions.csv": "13fbea568893afec145814e9a9e3bedc02be908ebe37b66fa6df506b7aeaf30a",
+    "auto_benchmark/results/model_results/mami_tabular_model_combined_test/mami_tabular_model_combined_test_predictions.csv": "57290e17f4f390308f2ac01859b2df5927478367232f61f33af33e7173a30676",
+    "auto_benchmark/results/model_results/mami_tabular_model_multiclass/mami_tabular_model_multiclass_predictions.csv": "f9cdd62a9b422f7946731f0d0703ac24ef355979366ea8315d79e1f14b934f5f",
+    "auto_benchmark/results/model_results/mami_tabular_model_multiclass_combined/mami_tabular_model_multiclass_combined_predictions.csv": "97720218d9ab38a701024026e8a54745f95c8bec3ee59e5aac192f026340d367",
+    "auto_benchmark/results/model_results/mami_tabular_model_multiclass_combined_test/mami_tabular_model_multiclass_combined_test_predictions.csv": "510c0e0bf7b282b6e530eb838deb81ebd493121a9f5650dcc8b98b9569685860",
+    "auto_benchmark/results/model_results/mami_tabular_model_multiclass_provided/mami_tabular_model_multiclass_provided_predictions.csv": "dc9f45e543ac153bb6280ab3363e0ac33a43f6a705d32521eaf9b8fedb0f5645",
+    "auto_benchmark/results/model_results/mami_tabular_model_multiclass_provided_test/mami_tabular_model_multiclass_provided_test_predictions.csv": "74d0d6e7664e2204a8143feaf6a8936499bbe4513fd37af942c34d1221c6254b",
+    "auto_benchmark/results/model_results/mami_tabular_model_multiclass_test/mami_tabular_model_multiclass_test_predictions.csv": "d8ff9503afab20e15c9bf575b319c54280991fd1eaedd000e520215903b1fc00",
+    "auto_benchmark/results/model_results/mami_tabular_model_provided/mami_tabular_model_provided_predictions.csv": "d3c252be6170e86dfe162c59c0b16c6fe8bcb40be244b811bf79e9cf6f354e9c",
+    "auto_benchmark/results/model_results/mami_tabular_model_provided_test/mami_tabular_model_provided_test_predictions.csv": "da7156f8d01c770eccf90272554be77edcb41b3ba48e6b9228f3c849af0810ee",
+    "auto_benchmark/results/model_results/mami_tabular_model_test/mami_tabular_model_test_predictions.csv": "0af0d0ed8251a58ead3bb5cd785f4d1c8703d0c22dcb819179e000d19aa99c46",
+    "results/embeddings/test_vit_l_14_quickgelu.npz": "719c2cfe524e5afb44b47443d7bbc866dda752daab0206ac0acc85b63e65b291",
+    "results/embeddings/test_vit_l_14_quickgelu_combined_paddleocr.npz": "cbefbdab609a46202282619b85cf5106581d67fbdb15ea30b7dc61e09fc35f57",
+    "results/embeddings/test_vit_l_14_quickgelu_ocr_paddleocr.npz": "b47b653b4b227b21760940dc1d6d30fe2de1f3415a9387f5f93cd0c289446140",
+    "results/embeddings/validation_vit_l_14_quickgelu.npz": "1babbabf7c14c618f370fab0f15ffc82c9c74761ae2ac93d88fe3fa955f82f4a",
+    "results/embeddings/validation_vit_l_14_quickgelu_combined_paddleocr.npz": "a5a0dd81b6f832bc1ce1b867f4b18dbea5a71aa2e7d17f6be82120be7f4b863a",
+    "results/embeddings/validation_vit_l_14_quickgelu_ocr_paddleocr.npz": "5b3508aec3ba6ab81672d6f7db35d4e19520518ca474c6df6ebff4b029d20df2",
+    "results/test/clip_test_finetuned_multiclass_vit_b_32_quickgelu_seed1.json": "9fd49cd6546866ef6fc316a9ee7e18c2d314613bc8c9255bc85a0e6537aa747a",
+    "results/test/clip_test_finetuned_multiclass_vit_b_32_quickgelu_seed2.json": "abe7e81d3d772b9585dadca6d7163f2904346a023fc44e8d4dbfceafc0d172c3",
+    "results/test/clip_test_finetuned_multiclass_vit_b_32_quickgelu_seed3.json": "b335aa951252841d82e0c3fdd0111122d95d51575fdaf7eb72d0fd6b2dc45e78",
+    "results/test/clip_test_finetuned_multiclass_vit_l_14_quickgelu_seed1.json": "68c86ebb8f2b2fb061bb6b5827524e233c2c7fed55269736fde917c3b3f651ca",
+    "results/test/clip_test_finetuned_multiclass_vit_l_14_quickgelu_seed2.json": "bb8703bef5e16ab7d8484cdd78c7da24395d43092cb86b459a0f34ae2725e72b",
+    "results/test/clip_test_finetuned_multiclass_vit_l_14_quickgelu_seed3.json": "b20c17e3b9a17d7f3b7a0add716f31f50290dc22c9f73f5f4630c2b47f62ce14",
+    "results/test/clip_test_finetuned_singleclass_vit_b_32_quickgelu_seed1.json": "82833622c6d49d9c8603b4fe5cb433405da47233103bc8d0c4dd204adeeec971",
+    "results/test/clip_test_finetuned_singleclass_vit_b_32_quickgelu_seed2.json": "9936c4b30e9cf7cd7cb806ae3c8583f7bcbad271aaeadf7d562785ee8626be56",
+    "results/test/clip_test_finetuned_singleclass_vit_b_32_quickgelu_seed3.json": "1c7ea5964c244eb539ded181211161f08807d005c5e2806cab52811204971883",
+    "results/test/clip_test_finetuned_singleclass_vit_l_14_quickgelu_seed1.json": "4cf768ce495f5ecdc6c7a796f7fbe5b3a6cb418b730da7d3d9c0ec35b6f77d96",
+    "results/test/clip_test_finetuned_singleclass_vit_l_14_quickgelu_seed2.json": "13c99400129fabeae91679d3f40eb2251435b27ba1a7ac85306d8352e1ed73f1",
+    "results/test/clip_test_finetuned_singleclass_vit_l_14_quickgelu_seed3.json": "593a73d0febe5299639660e5c3ea135b662448f27db825a1985a3499bec5e36a",
+    "results/test/clip_test_multiclass_vit_b_32_quickgelu.json": "c9652e2f41481d88b3786db1a7b2c2a8ca83fc96cfe93667ffc7e175dd1601e2",
+    "results/test/clip_test_multiclass_vit_l_14_quickgelu.json": "763d2a11aa255f157389bf6c60b3c3770a3b1239b7ada5305afdd190120f8e1c",
+    "results/test/clip_test_vit_b_32_quickgelu.json": "e2d06e6a46cab710f49f36de81d3f433d4542e7608bf9a7c89bae2145673abc0",
+    "results/test/clip_test_vit_l_14_quickgelu.json": "90a06c7dd1aaf2ae0d16b0fb0755b2630bc493aaf2f1f005796ba2f9472d2374",
+    "results/test/gemini_test.json": "e8f69afdaaf7f70dd3deb4ef98e448b97f2cb7861a6a86544462e277456bdaf4",
+    "results/test/gemini_test_multiclass.json": "10a8ee7f535a5c9c29e8a675d169d17f622dd05c4e5e6e45dc4e868cf2b7bd44",
+    "results/test/llava_test_llava_1_5_7b_hf.json": "c1db5540b95f09882bad3d927c9e474517c29e897b6abfdfe47416a20b67ea3e",
+    "results/test/llava_test_llava_1_5_7b_hf_finetuned_seed1.json": "47b3363ff29643af978ce8c66f73986faf856c7a78eef0d54350d6ee950d8eaf",
+    "results/test/llava_test_llava_1_5_7b_hf_finetuned_seed2.json": "618fff1126b92dc84bf5637f89203315c24ad41f354e46b684cea7f189820bc9",
+    "results/test/llava_test_llava_1_5_7b_hf_finetuned_seed3.json": "6cec8aff6b1d11f3a82e0ec0f275d05cc0e8105a7adff9549123e5c574abff5f",
+    "results/test/llava_test_llava_1_5_7b_hf_multiclass.json": "bf2c417d8198b13cc7939f63dd4346fbbd1856eff383df348538834aa190c0e7",
+    "results/test/llava_test_llava_1_5_7b_hf_multiclass_finetuned_seed1.json": "08d27e6fd4ecca55c9d7701b3e8c92fdac35af16ce2a97fb29e00f61ba152972",
+    "results/test/llava_test_llava_1_5_7b_hf_multiclass_finetuned_seed2.json": "617322591589e2bb83c5ea6f8b84fcf6a01d7be1569530aec910b91ddc530215",
+    "results/test/llava_test_llava_1_5_7b_hf_multiclass_finetuned_seed3.json": "10daedd26f78c261fe1bbdbaf9ef13784d186bc48a5822398d8ea40a0dcfaa90",
+    "results/test/qwen2vl_test_qwen2_vl_2b_instruct.json": "d3472e676c023aafd2ffc1584e82e7ce4881d3c9d32cae44ef797ae567ca3d4b",
+    "results/test/qwen2vl_test_qwen2_vl_2b_instruct_finetuned_seed1.json": "45b086ddc6ea80c0b71d278e7de506d9dcd9fa2da54c12e6e230463204a5e259",
+    "results/test/qwen2vl_test_qwen2_vl_2b_instruct_finetuned_seed2.json": "bcc8bfe2959c2e0ba5ebd42a18d18460382021d6f4b8183ac99f7ff3004aa47d",
+    "results/test/qwen2vl_test_qwen2_vl_2b_instruct_finetuned_seed3.json": "6ac7711500526b41a91ab53296554cd4f0c3c937cfc804898a10db9a392f9831",
+    "results/test/qwen2vl_test_qwen2_vl_2b_instruct_multiclass.json": "17855a561e68b37d6681b59cf3b1d8e40cc4212d8d35ec82687899660300099d",
+    "results/test/qwen2vl_test_qwen2_vl_2b_instruct_multiclass_finetuned_seed1.json": "60598316d1d6e62f90c71fe8307ec8010849e17d6befa74ca30e0a601a37bc4d",
+    "results/test/qwen2vl_test_qwen2_vl_2b_instruct_multiclass_finetuned_seed2.json": "6cdb70bde1c8cd3891ad408783423a4953ef7660013268a77c26555a90f864b6",
+    "results/test/qwen2vl_test_qwen2_vl_2b_instruct_multiclass_finetuned_seed3.json": "6447f63658c8781400969198247444bdbb6b0721564e023f8a07038a1546d53e",
+    "results/test/qwen2vl_test_qwen2_vl_2b_instruct_multiclass_finetuned_seed4.json": "f8e4cb77721a2e67ac4b6d0f0f365900a41a23d620fbaf8f036f5b5308697773",
+    "results/test/qwen2vl_test_qwen2_vl_2b_instruct_multiclass_finetuned_seed5.json": "00944ed957b31994e87f96078df961093b7f1e3b81a768d6fbb869922091556c",
+    "results/test/qwen2vl_test_qwen2_vl_7b_instruct.json": "8d79a594a0199a523b87aea19006c1337a2b16678c9da4254f5886b3a9b2b6a5",
+    "results/test/qwen2vl_test_qwen2_vl_7b_instruct_finetuned_seed1.json": "d0566b1145937fc3aa601e3b8613dd73062394647066a2ae0195fa910615596e",
+    "results/test/qwen2vl_test_qwen2_vl_7b_instruct_finetuned_seed2.json": "df6533fb281fee1914adba70c4ce27f0320e872fb8f3584a867ad59c579cb072",
+    "results/test/qwen2vl_test_qwen2_vl_7b_instruct_finetuned_seed3.json": "d82d8794ddd46322bbec10af92297c22c5ef3e2573d49b66476f4cee39bb8b73",
+    "results/test/qwen2vl_test_qwen2_vl_7b_instruct_finetuned_seed4.json": "b72dea3b19012c7c93830939eca74fd4759fc7296f2134e2b6ce7b2b932e3ad0",
+    "results/test/qwen2vl_test_qwen2_vl_7b_instruct_multiclass.json": "5f2be00a708ceb2f750f91b88131656bd6e2391e7642d6359f01c5549937ecbb",
+    "results/test/qwen2vl_test_qwen2_vl_7b_instruct_multiclass_finetuned_seed1.json": "8a4873879970e08126fc09e54ce5f4aa394c7a3746d1ccbfec68a9fd680e90ab",
+    "results/test/qwen2vl_test_qwen2_vl_7b_instruct_multiclass_finetuned_seed2.json": "03c2c1ea799365ae0890f75913b9b032a9bd92bdf439f200fa0320681cd12a56",
+    "results/test/qwen2vl_test_qwen2_vl_7b_instruct_multiclass_finetuned_seed3.json": "b0f92d551daeac43fb0c2c57ace1deb2f94753951fee2c55f773902ae996c9a7",
+    "results/test/qwen2vl_test_qwen2_vl_7b_instruct_multiclass_finetuned_seed4.json": "e8a94e5810913a02f0748eead2c7f5c35a2a688b18bedf2300a2e85be4ba65c0",
+    "results/test/qwen2vl_test_qwen2_vl_7b_instruct_multiclass_finetuned_seed5.json": "13064c6e0359c89a100b2a646f90c13180f7bfb8d8c57ed644ca09ede89c0c53",
+    "results/test/tabular_combined_binary.json": "5507214c31102366bf5299243edad85697136dc9e06d156e6891deffa814c0d2",
+    "results/test/tabular_combined_multiclass_mami.json": "7953b427fdce4260c9c2cffbd9f21fa3507f98f9331d54058cdadff8315a310c",
+    "results/test/tabular_paddleocr_binary.json": "9a29e726428f65653310c96d1583febfee44bb83240723bbdb3f2f691d498103",
+    "results/test/tabular_paddleocr_multiclass_mami.json": "3f1bf2f647558bb09859dd1b92ebad43435daa4d32a3152a9bc13021dcf92ed1",
+    "results/test/tabular_provided_binary.json": "2e1ee897b05f73b06f3ab878af69002b147f002ed871e22a78be51b31b827361",
+    "results/test/tabular_provided_multiclass_mami.json": "4f6a15a979a97bf4f0e6d2df47e605dac60465318fde43f68f948d8da11f7159",
+    "results/test/visualbert_test.json": "d5ade9db84f0e1937da45018138c27b277cdfa231d754c2a21bd1e8b4b1b3ed5",
+    "results/test/visualbert_test_multiclass.json": "46df064ab1c5cf2d00974575903f1796a867af76c798686620e404464a60e708",
     "results/threshold_calibration_results.csv": "0d2a97975f93760779a349f2cd474fb3a2fb4216743d7182d34c9072376ce735",
-    "results/validation/clip_validation_finetuned_multiclass_vit_b_32_quickgelu_seed1.json": "4f73fad3dabd03d5acfafcc775d55b00c2873ca5c7e01ccca61a0f50fff6c286",
-    "results/validation/clip_validation_finetuned_multiclass_vit_b_32_quickgelu_seed2.json": "b13e6e52f30f8f4a9d01a41848fbb41931170b7c3d42b35bce80d49f31bfc18f",
-    "results/validation/clip_validation_finetuned_multiclass_vit_b_32_quickgelu_seed3.json": "8e6ab183c0f2e592a75e7d9ef0bc758b62c417093a71d8303f89563909a7e2db",
-    "results/validation/clip_validation_finetuned_multiclass_vit_l_14_quickgelu_seed1.json": "d8f4231cc3fd4392ac4b6ced3d88e782251c65a97c1f5b2f24f2b2ab0b0e3bd6",
-    "results/validation/clip_validation_finetuned_multiclass_vit_l_14_quickgelu_seed2.json": "3adc6ec72475c95866aac6c8a0694e892b041bc82acf1f5fdeacc29b441a9a60",
-    "results/validation/clip_validation_finetuned_multiclass_vit_l_14_quickgelu_seed3.json": "3a4d6389c7d8e52a69ed9ad7d8ce119af4484534ce3722ed9924b0c85c5c0497",
-    "results/validation/clip_validation_finetuned_singleclass_vit_b_32_quickgelu_seed1.json": "be73315590d6e7482c81da0cd7f8fbba9040f26b818ef617596c58d090c9cf9d",
-    "results/validation/clip_validation_finetuned_singleclass_vit_b_32_quickgelu_seed2.json": "c7782b1ac3b60bc9d91311305ab036bb064e9030b853fcd63cd7ef887e08c743",
-    "results/validation/clip_validation_finetuned_singleclass_vit_b_32_quickgelu_seed3.json": "1d93e0134ad40b048348ca6bac5022d49532aa6097fe48166318149a0498d21d",
-    "results/validation/clip_validation_finetuned_singleclass_vit_l_14_quickgelu_seed1.json": "1fc04010a76780d69c934544827bfc3ba042273b262b69ba147edf4df4625bc1",
-    "results/validation/clip_validation_finetuned_singleclass_vit_l_14_quickgelu_seed2.json": "feb0fd01742c5410160d3056f741837ce81897b57c0b76f256948002adca87be",
-    "results/validation/clip_validation_finetuned_singleclass_vit_l_14_quickgelu_seed3.json": "65497b73308f03f494528c512ce5270b1cf680931630ab6ed33945885c6b5f04",
-    "results/validation/clip_validation_multiclass_vit_b_32_quickgelu.json": "7606fad7143975e102ad5196800b0e9d0846e69ea8cd758d7fc72fcc381c9222",
-    "results/validation/clip_validation_multiclass_vit_l_14_quickgelu.json": "8e7a9e805faf57b1540cbc830194982e7cc4114adc9015bda9f3fe319e96dd19",
-    "results/validation/clip_validation_vit_b_32_quickgelu.json": "cdec6ca5d2d33feaf1a9f1c0bd49a50242eafc894b6b43feecebd9ed378747df",
-    "results/validation/clip_validation_vit_l_14_quickgelu.json": "852e194c91b1c43875cae4d0213201c1de950a968d10f958b6886f8837d2f892",
-    "results/validation/gemini_validation.json": "0187fbe3a159775dce78e0a06669a16f894e2f8d2312b8eff0d07e716f3ca601",
-    "results/validation/gemini_validation_multiclass.json": "e717063526a03f19367829ca2cbfe2a5d5f5ab015a77db8bc1d4745d46cd8a21",
-    "results/validation/llava_validation_llava_1_5_7b_hf_finetuned.json": "c30a3fcf985f455ee99689473b8ff0b360e811443041852994e6faae12749bb5",
-    "results/validation/llava_validation_llava_1_5_7b_hf_multiclass_finetuned.json": "082a9117826de20acfed56b054db701c0ba9e62b5dd0f7ef51b9e8c8599b5c16",
-    "results/validation/qwen2vl_validation_qwen2_vl_2b_instruct.json": "5abe31f72af66aa1801cd23da6df6e5d5fe46d53e5459b3ec5050c11c2f3c69a",
-    "results/validation/qwen2vl_validation_qwen2_vl_2b_instruct_finetuned_seed1.json": "86c2e159c16d8f9b214f97975448e04b021f1b7140d9c91b20afe083747f0ee4",
-    "results/validation/qwen2vl_validation_qwen2_vl_2b_instruct_finetuned_seed2.json": "7bcef6b1ad6327880d23cb791cf6f5c476694800af0ee181f960e739082c78ec",
-    "results/validation/qwen2vl_validation_qwen2_vl_2b_instruct_finetuned_seed3.json": "8cf969112b23eb03905ac0381bf047c13b67040d94b8008abba2a49c02bf7d4f",
-    "results/validation/qwen2vl_validation_qwen2_vl_2b_instruct_multiclass.json": "2a3e239ed5b27f72271ea879d5f58eb9fdfaab768b4eab642cfb108fbb983179",
-    "results/validation/qwen2vl_validation_qwen2_vl_2b_instruct_multiclass_finetuned_seed1.json": "cd8a4a46efaf97c3a41caf4594e01d1c32559b5b5ec85675dd66133b6123140e",
-    "results/validation/qwen2vl_validation_qwen2_vl_2b_instruct_multiclass_finetuned_seed2.json": "a3d4f23b160aceb80e99905af4b02af6bf0625f74cc86ff5af51b53c9617394e",
-    "results/validation/qwen2vl_validation_qwen2_vl_2b_instruct_multiclass_finetuned_seed3.json": "fda592b98733a1f46930159ab0a90e952c8fadeb2514a283f40d5d715726b974",
-    "results/validation/qwen2vl_validation_qwen2_vl_2b_instruct_multiclass_finetuned_seed4.json": "2c4a4f8ea01665635fa1b7d3561985542bedcd5d9d6e7a6c2061a07f6ebfc844",
-    "results/validation/qwen2vl_validation_qwen2_vl_2b_instruct_multiclass_finetuned_seed5.json": "df9ecd280a1ad3870572f01de8814c590344748b7e7761b10eab2dbad9bb2753",
-    "results/validation/qwen2vl_validation_qwen2_vl_7b_instruct.json": "55585a0877cdc8a80684a33e55bdb94829c58c8f5a8fcd79c20b122c01f26127",
-    "results/validation/qwen2vl_validation_qwen2_vl_7b_instruct_finetuned_seed1.json": "9269c406f6299d9bae88d321c257cb282f5b1cbdd1e27d951588bde72e052f54",
-    "results/validation/qwen2vl_validation_qwen2_vl_7b_instruct_finetuned_seed2.json": "3a4552559cbbb7384a6cb1cb91e0d2fd44a9223dea45e8640eaaa06c3e91e35e",
-    "results/validation/qwen2vl_validation_qwen2_vl_7b_instruct_finetuned_seed3.json": "817c47607eee94e736360250c773bddc44d053f4f53a8edb9c71ed76e4531557",
-    "results/validation/qwen2vl_validation_qwen2_vl_7b_instruct_finetuned_seed4.json": "1276ea9cf7e5fc5b4f7d38352899b86e8b3c64fa1928b0b1ac89aac7dec1ef5c",
-    "results/validation/qwen2vl_validation_qwen2_vl_7b_instruct_multiclass.json": "c5716d7b4c3cb2080a8afac8f3efc4255fe88294496ada65def7481fce62ed90",
-    "results/validation/qwen2vl_validation_qwen2_vl_7b_instruct_multiclass_finetuned_seed1.json": "d1385b0fee19253a9261c89b0a8316e2acc0cca23fffff0ee627877cdaae1c9c",
-    "results/validation/qwen2vl_validation_qwen2_vl_7b_instruct_multiclass_finetuned_seed2.json": "a64a47a837a0fea8e2a95f4ca5045a52bd48519bcf2a62a537b5239dd056f765",
-    "results/validation/qwen2vl_validation_qwen2_vl_7b_instruct_multiclass_finetuned_seed3.json": "03b8590ea561f913bf7a73dbdc98b73041f6ddd4577fee600376a0adb445ffb3",
-    "results/validation/qwen2vl_validation_qwen2_vl_7b_instruct_multiclass_finetuned_seed4.json": "dbe16be7604e26f76c6ea46bf83d49faba249023ae3bc5c8e742158cea107e8c",
-    "results/validation/qwen2vl_validation_qwen2_vl_7b_instruct_multiclass_finetuned_seed5.json": "8959b645ea80588764d251d799aa848f0e46c6cbe83315aaaa50b751d92ce20b",
-    "results/validation/tabular_combined_binary.json": "897fb9aeaabd9ab77e94a8cf7abb7da24a1f3c69514f7f21fd097af6b36598d2",
-    "results/validation/tabular_combined_multiclass_mami.json": "7692c145774c98ef6f68c359c78d027c74be0f2dab5e660cba82fb5c03d0a150",
-    "results/validation/tabular_paddleocr_binary.json": "28ec56ed0c88cecca5b678d02b3514b963679b30570204be7ee7af7421a87ad3",
-    "results/validation/tabular_paddleocr_multiclass_mami.json": "107b751edf9542e303beb7a01483f95b617d820c7b6526985ea8408f79a59c6a",
-    "results/validation/tabular_provided_binary.json": "1b6e87ebc854474ad684cf01e72df712fdcabdd577c1424e6de80b1f1298cf77",
-    "results/validation/tabular_provided_multiclass_mami.json": "179afe03d86e83fba6cdced124ff3de97bd1a7bfe90223d085dad185b4a6f029",
-    "results/validation/visualbert_validation.json": "80e4507113250c2e6712e3ff4b30de1f563ed78e9207fb912a9f3d6123a02078",
-    "results/validation/visualbert_validation_multiclass.json": "0b7e02beac9c8445f6416bca75dbb4c212d46aee550d61b861c5f2ab73bd3929",
-    "scripts/official_mami_evaluation.py": "d3a2329c603d6bf5350d1cedd87b07ac7b74b6e9b432ee0f96cdfb3f1e4b062f",
-    "submission/main.tex": "50d46880696988c60c60b463c6349842407e9f17c952b239e4a2ea703ece4426"
+    "results/validation/clip_validation_finetuned_multiclass_vit_b_32_quickgelu_seed1.json": "f8627f549470afb8eb65c9818deeeadc18e37071f46a90b03a53c911e83a8da0",
+    "results/validation/clip_validation_finetuned_multiclass_vit_b_32_quickgelu_seed2.json": "2c93522d2ffa1b741d0952aa3eaa40cc3b97faf729bb7c88df9bbc853c57cf0d",
+    "results/validation/clip_validation_finetuned_multiclass_vit_b_32_quickgelu_seed3.json": "844503eafa781f547b053f933d06b74072b4afed471d5db9dafd75c3528287fe",
+    "results/validation/clip_validation_finetuned_multiclass_vit_l_14_quickgelu_seed1.json": "9d1c9478522f9caba215964cf1bcdf000000103c951979c8dfe62a51176cfd53",
+    "results/validation/clip_validation_finetuned_multiclass_vit_l_14_quickgelu_seed2.json": "546b3bd78df20bb3cd62a868c828c336b7f3aadc7df594af219aba31b9e9bd57",
+    "results/validation/clip_validation_finetuned_multiclass_vit_l_14_quickgelu_seed3.json": "daf147c14cb3f8c64787ecef72c1185ed069e94f01d4325cc12f37da6e550d56",
+    "results/validation/clip_validation_finetuned_singleclass_vit_b_32_quickgelu_seed1.json": "cfe3482c6c5e2bc17cb623b5216772e9dfdea6af5a0adddd3f7deadfb10cec41",
+    "results/validation/clip_validation_finetuned_singleclass_vit_b_32_quickgelu_seed2.json": "284c4da8f4e10d13a040faaa4815efab7ebdc68adf716a360cfc26f4d0ef5e75",
+    "results/validation/clip_validation_finetuned_singleclass_vit_b_32_quickgelu_seed3.json": "c5fdcc425f0b09d207544c32bfa3e5247b609fe4a011ead0a343239ab8123479",
+    "results/validation/clip_validation_finetuned_singleclass_vit_l_14_quickgelu_seed1.json": "1655543ab58f44985a4dd5ae73c7c07cb086f97de78ceaeb8178208a08997ebe",
+    "results/validation/clip_validation_finetuned_singleclass_vit_l_14_quickgelu_seed2.json": "62dbef957160c69cde23735ab57896d9502eb8834a319a3c456525e71c0b161e",
+    "results/validation/clip_validation_finetuned_singleclass_vit_l_14_quickgelu_seed3.json": "12c16df4a6fdd27f6c81d1a848fa8356b6a04403a80b2b080992e07e0dc65139",
+    "results/validation/clip_validation_multiclass_vit_b_32_quickgelu.json": "be210e833221131de0ffcee2d4cb23cbb6c8ea79d246c41816a3cf4420884f79",
+    "results/validation/clip_validation_multiclass_vit_l_14_quickgelu.json": "1eb57a9ff7b3128176c4f765dcaaf6879306081922da7db89b121c58b7e91d98",
+    "results/validation/clip_validation_vit_b_32_quickgelu.json": "c1e0220b2ebfc89b0a24468a5a9bebe723ecaa22c0f3feb33892b29145f96e6d",
+    "results/validation/clip_validation_vit_l_14_quickgelu.json": "209d343c5dd701d1122889a7babd96ab3a0178071b20056bdffc00e4d31bd962",
+    "results/validation/gemini_validation.json": "596e7ef8caa1bc3a400f8915ab865b4e39b981cc3c856d649c53218f23fa8134",
+    "results/validation/gemini_validation_multiclass.json": "815f1f0e1d5bef773b8a515338ea0b05dc7d20f7a4af2c0d1a902f1f2dff6613",
+    "results/validation/llava_validation_llava_1_5_7b_hf.json": "134b6ee54befe77125e699a9a6e75b7666ecf811a329d630ef82c78e0c7938f8",
+    "results/validation/llava_validation_llava_1_5_7b_hf_finetuned_seed1.json": "610090c5774a955448a2ad841818d2c7c4ef6c37c2397d1de0cecdb7d6fc3f6a",
+    "results/validation/llava_validation_llava_1_5_7b_hf_finetuned_seed2.json": "10218e5e2b830f0f40e86e21c02251233a411f0c1792cde1fdac3ee496ff50d8",
+    "results/validation/llava_validation_llava_1_5_7b_hf_finetuned_seed3.json": "8dbee2d444f78768ac43c2878f597b6f303887d19d85d81e808be7a0916a40b3",
+    "results/validation/llava_validation_llava_1_5_7b_hf_multiclass.json": "7e083985dfb8dbc384f8be9956f4ce93d57d8346ec7be03471896671cd42dd8f",
+    "results/validation/llava_validation_llava_1_5_7b_hf_multiclass_finetuned_seed1.json": "17186fa7b89d934171ff72d9150691da1baece9e9d85f236ee8ebcd91c0c1665",
+    "results/validation/llava_validation_llava_1_5_7b_hf_multiclass_finetuned_seed2.json": "25df614147eea000142cfcddac66f3adc35f54bd71d23b9bff497fd90a925a9f",
+    "results/validation/llava_validation_llava_1_5_7b_hf_multiclass_finetuned_seed3.json": "c17ed794ec6770bb81f2448035951ca48dea965fa645e68d2fa069e036bf6dd6",
+    "results/validation/qwen2vl_validation_qwen2_vl_2b_instruct.json": "c0ac587396db3b3353874dd2ad2e243ac772885f7e01df2a501184bac53cd8cd",
+    "results/validation/qwen2vl_validation_qwen2_vl_2b_instruct_finetuned_seed1.json": "fef696eda620f55277b32671c5f1f509d6b1c4f2adcc97a7da8596f35e2a4b53",
+    "results/validation/qwen2vl_validation_qwen2_vl_2b_instruct_finetuned_seed2.json": "5795b005ecd286230060bec13b89cba736ed23e92dc70ef061d18f3a1ece248b",
+    "results/validation/qwen2vl_validation_qwen2_vl_2b_instruct_finetuned_seed3.json": "b552fd8f38f781bf5006167d55eb074306c6327f88a16d51a07e968ca36c0a76",
+    "results/validation/qwen2vl_validation_qwen2_vl_2b_instruct_multiclass.json": "43c7ff08242c3c46af1ee5cf34d4da7f1984dabec9ab9d628c77b8250e8ed161",
+    "results/validation/qwen2vl_validation_qwen2_vl_2b_instruct_multiclass_finetuned_seed1.json": "a0ef1c61ca18e8bc7e2e6ec1fef28b5323f84962f8577cd1f3e06a487aba4ad3",
+    "results/validation/qwen2vl_validation_qwen2_vl_2b_instruct_multiclass_finetuned_seed2.json": "64d24decf4a7afa1832ff36b9e7b5dc16a70fce8589f6c1588566461ece7c068",
+    "results/validation/qwen2vl_validation_qwen2_vl_2b_instruct_multiclass_finetuned_seed3.json": "3c7318733d9e0527cbab85e49dcc87d207c1893d3707b6b7fe5c23edd425f2d4",
+    "results/validation/qwen2vl_validation_qwen2_vl_2b_instruct_multiclass_finetuned_seed4.json": "ee085cd94db7cf1a401ce4e8db9254f045178f77e2d47d7416ed184a1e5121fb",
+    "results/validation/qwen2vl_validation_qwen2_vl_2b_instruct_multiclass_finetuned_seed5.json": "4be9942f88011a09f7f8f8a347323ad52f9f74e9671e7b605e098aad86c45a8b",
+    "results/validation/qwen2vl_validation_qwen2_vl_7b_instruct.json": "1f32f32568e6ab5988fa38b288cb52fb49406d66d7a2ca031d1d2180625bcb8b",
+    "results/validation/qwen2vl_validation_qwen2_vl_7b_instruct_finetuned_seed1.json": "7800fb3f37b3b8d37985ed798e3c01186fae1ef9537759626e12a230a42e0f81",
+    "results/validation/qwen2vl_validation_qwen2_vl_7b_instruct_finetuned_seed2.json": "b693bc401ff15a9466def11c911235a8d2d7dfbb988d5f2d5543c49c0d198bb3",
+    "results/validation/qwen2vl_validation_qwen2_vl_7b_instruct_finetuned_seed3.json": "d25a739da2684bbb2bf1020295b380538a16a270ff229354337c037fc12c334a",
+    "results/validation/qwen2vl_validation_qwen2_vl_7b_instruct_finetuned_seed4.json": "17e1ff3015f3eb98c19dc3e8a5a58905546d06ef1c8578138e6d94c0aac984e9",
+    "results/validation/qwen2vl_validation_qwen2_vl_7b_instruct_multiclass.json": "175fd06c714b908c93968629c31f3121f97dd98d0c3b36aa76678b042ac0d4c3",
+    "results/validation/qwen2vl_validation_qwen2_vl_7b_instruct_multiclass_finetuned_seed1.json": "472228cc4fbc2399bfb98d2c1e5b090a8994f9abda50a79f37b29a0e7a12d4a9",
+    "results/validation/qwen2vl_validation_qwen2_vl_7b_instruct_multiclass_finetuned_seed2.json": "34261bf974d8a965ce02bd87c742f5acfacf22ee318538041a68f90bc97c14a0",
+    "results/validation/qwen2vl_validation_qwen2_vl_7b_instruct_multiclass_finetuned_seed3.json": "c406d37c882f7c0e84c143fd4683826278859a009080e586565ac3c8a665cc20",
+    "results/validation/qwen2vl_validation_qwen2_vl_7b_instruct_multiclass_finetuned_seed4.json": "a7acc15bc88544f522e9e76a0b38fffc61f1afc70ccb638fe25d5bc3cf0d5f9d",
+    "results/validation/qwen2vl_validation_qwen2_vl_7b_instruct_multiclass_finetuned_seed5.json": "d587607d586fc6018e276ac56b302882ec44d0387bf996d400b25dfa72f7df07",
+    "results/validation/tabular_combined_binary.json": "8ba0ce3bc7537cfd60d98d505e0f85496ca537c1dfe9f523bfd7335488f4b730",
+    "results/validation/tabular_combined_multiclass_mami.json": "a4e0bd5ad68ff86eb416cf5baccf646932bd74eca8c339dc02bd5fa8c665b153",
+    "results/validation/tabular_paddleocr_binary.json": "0b201482b05fbaac05319066853d8c49e53f3d98837c3aefaa6b559d5842558b",
+    "results/validation/tabular_paddleocr_multiclass_mami.json": "d3ef904ab73ffee693b6837a300cd0e1dac9a7fdf85c9ec767966b55c3dd5be1",
+    "results/validation/tabular_provided_binary.json": "9f953a897590faeb60f75f9efa5e23a10da6c51dccdeb321f767e38d741afb33",
+    "results/validation/tabular_provided_multiclass_mami.json": "9c27e049e440e6477192bab273126546feb1e7bb8d8d152b4261dc30a19947c5",
+    "results/validation/visualbert_validation.json": "06d70cb095381a61aae52629809bc011dfcb56d2cc38b5cc543851ab5c19eef8",
+    "results/validation/visualbert_validation_multiclass.json": "bbfa063048a51a845da60ec12eae1e00bf4545378985f8ef34d0c8ab10ef939e",
+    "scripts/official_mami_evaluation.py": "5c686d859d2a428454c39688061604413350ec1c8ff526686eca7ccd09aa3856",
+    "submission/main.tex": "231f06cad2ddedd33f2eda2299a224df88fa66d9082e1dac7704641a2fba796a"
   }
 }

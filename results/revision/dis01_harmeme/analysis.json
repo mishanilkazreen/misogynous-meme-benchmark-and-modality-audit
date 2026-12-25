@@ -284,6 +284,50 @@
           }
         }
       },
+      "severity_strata": {
+        "svm_rbf": {
+          "very_harmful_found": 8,
+          "very_harmful": 10,
+          "somewhat_harmful_found": 45,
+          "somewhat_harmful": 51,
+          "fisher_p": 0.6068527287876886
+        },
+        "xgboost": {
+          "very_harmful_found": 8,
+          "very_harmful": 10,
+          "somewhat_harmful_found": 44,
+          "somewhat_harmful": 51,
+          "fisher_p": 0.6328152844337847
+        },
+        "gemini_original": {
+          "very_harmful_found": 1,
+          "very_harmful": 10,
+          "somewhat_harmful_found": 4,
+          "somewhat_harmful": 51,
+          "fisher_p": 1.0
+        },
+        "gemini_definition": {
+          "very_harmful_found": 3,
+          "very_harmful": 10,
+          "somewhat_harmful_found": 8,
+          "somewhat_harmful": 51,
+          "fisher_p": 0.3669340443160159
+        },
+        "qwen_original": {
+          "very_harmful_found": 1,
+          "very_harmful": 10,
+          "somewhat_harmful_found": 2,
+          "somewhat_harmful": 51,
+          "fisher_p": 0.4213670464017783
+        },
+        "qwen_definition": {
+          "very_harmful_found": 2,
+          "very_harmful": 10,
+          "somewhat_harmful_found": 4,
+          "somewhat_harmful": 51,
+          "fisher_p": 0.25259285070616
+        }
+      },
       "keyword_strata_sizes": {
         "with_word": 28,
         "without_word": 149,
@@ -544,6 +588,50 @@
             "harmful_recall": 0.25,
             "predicted_harmful_share": 0.11510791366906475
           }
+        }
+      },
+      "severity_strata": {
+        "svm_rbf": {
+          "very_harmful_found": 19,
+          "very_harmful": 21,
+          "somewhat_harmful_found": 95,
+          "somewhat_harmful": 103,
+          "fisher_p": 0.6770152596895569
+        },
+        "xgboost": {
+          "very_harmful_found": 17,
+          "very_harmful": 21,
+          "somewhat_harmful_found": 84,
+          "somewhat_harmful": 103,
+          "fisher_p": 1.0
+        },
+        "gemini_original": {
+          "very_harmful_found": 3,
+          "very_harmful": 21,
+          "somewhat_harmful_found": 7,
+          "somewhat_harmful": 103,
+          "fisher_p": 0.3710297162375583
+        },
+        "gemini_definition": {
+          "very_harmful_found": 11,
+          "very_harmful": 21,
+          "somewhat_harmful_found": 21,
+          "somewhat_harmful": 103,
+          "fisher_p": 0.004869775382800236
+        },
+        "qwen_original": {
+          "very_harmful_found": 3,
+          "very_harmful": 21,
+          "somewhat_harmful_found": 2,
+          "somewhat_harmful": 103,
+          "fisher_p": 0.03385873056802339
+        },
+        "qwen_definition": {
+          "very_harmful_found": 5,
+          "very_harmful": 21,
+          "somewhat_harmful_found": 10,
+          "somewhat_harmful": 103,
+          "fisher_p": 0.13246265881069683
         }
       },
       "keyword_strata_sizes": {

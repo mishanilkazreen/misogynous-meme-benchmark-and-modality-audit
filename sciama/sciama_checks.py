@@ -12,7 +12,7 @@ Two subcommands, both exit non-zero on any failure:
              metrics recomputed from per-sample predictions) and writes a report to
              ``results/sciama/verification/``.
 
-Job keys: S1-seed, S1-zeroshot, S2, S3, S4, S5, S6, S6-qwen-raw, S6-qwen-def (parameters as in sciama/JOBS.md).
+Job keys: S1-seed, S1-zeroshot, S2, S3, S4, S5, S5-seed, S6, S6-qwen-raw, S6-qwen-def (parameters as in sciama/JOBS.md).
 """
 
 from __future__ import annotations
@@ -166,6 +166,22 @@ def build_spec(a: argparse.Namespace) -> Spec:
                 "internvl", sp, a.model_id, a.task, finetuned=ft, seed=a.seed if ft else None
             )
             for ft in (False, True)
+            for sp in SPLITS
+        ]
+    elif a.job == "S5-seed":
+        # Extra fine-tuning seeds. The zero-shot outputs do not depend on the seed
+        # and already exist from S5, so only the fine-tuned outputs and the adapter are produced.
+        s.weights, s.trains = [a.model_id], True
+        s.code_markers = [
+            ("scripts/benchmark_internvl.py", "--lora-path"),
+            ("scripts/train_vlm.py", "internvl"),
+        ]
+        s.inputs = [
+            bench_file("internvl", sp, a.model_id, a.task, finetuned=False, seed=None)
+            for sp in SPLITS
+        ]
+        s.outputs = [
+            bench_file("internvl", sp, a.model_id, a.task, finetuned=True, seed=a.seed)
             for sp in SPLITS
         ]
     elif a.job == "S6":
@@ -373,7 +389,7 @@ def prereqs(a: argparse.Namespace) -> list[str]:
         free_gb = shutil.disk_usage(ROOT).free / 1e9
         if free_gb < MIN_FREE_GB_TRAIN:
             errors.append(f"only {free_gb:.0f} GB free on Lustre, need {MIN_FREE_GB_TRAIN}")
-        if a.job in ("S1-seed", "S4", "S5"):
+        if a.job in ("S1-seed", "S4", "S5", "S5-seed"):
             adir = adapter_dir(
                 LLAVA if a.job == "S1-seed" else (QWEN[a.model] if a.job == "S4" else a.model_id),
                 a.task,
@@ -614,6 +630,7 @@ def verify(a: argparse.Namespace) -> tuple[bool, dict[str, Any]]:
         "S3": ("n",),
         "S4": ("model", "task", "seed"),
         "S5": ("model_id", "task", "seed"),
+        "S5-seed": ("model_id", "task", "seed"),
         "S6": (),
         "S6-qwen-raw": (),
         "S6-qwen-def": (),
@@ -647,6 +664,7 @@ def main(argv: list[str] | None = None) -> int:
             "S3",
             "S4",
             "S5",
+            "S5-seed",
             "S6",
             "S6-qwen-raw",
             "S6-qwen-def",
@@ -660,8 +678,10 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--in-job", action="store_true", help="running inside the Slurm job")
     ap.add_argument("--allow-overwrite", action="store_true", help="only honoured for S1-zeroshot")
     a = ap.parse_args(argv)
-    if a.job == "S5" and not a.model_id:
-        ap.error("S5 needs --model-id")
+    if a.job in ("S5", "S5-seed") and not a.model_id:
+        ap.error(f"{a.job} needs --model-id")
+    if a.job == "S5-seed" and a.seed < 2:
+        ap.error("S5-seed is for extra seeds (2 and above); seed 1 runs through S5")
 
     if a.cmd == "prereqs":
         errors = prereqs(a)

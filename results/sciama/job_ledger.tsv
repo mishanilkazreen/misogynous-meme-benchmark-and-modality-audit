@@ -24,3 +24,7 @@ date	job_id	script	exports	git_commit	status	notes
 2026-11-02T17:44:29+00:00	3589397	sciama/jobs/dis01_harmeme_qwen_raw.slurm		914befe	COMPLETED 0:0	S6-qwen-raw
 2026-11-02T17:44:29+00:00	3589398	sciama/jobs/dis01_harmeme_qwen_raw.slurm		914befe	CANCELLED (duplicate submission, cancelled before writing outputs)	S6-qwen-raw
 2026-11-05T18:52:42+00:00	3592765	sciama/jobs/dis01_harmeme_qwen_def.slurm		8c52462	COMPLETED 0:0	S6-qwen-def
+2026-12-09T16:28:01+00:00	3615436	sciama/jobs/exp03_internvl_seed.slurm	MODEL_ID=OpenGVLab/InternVL3-1B-hf,TASK=singleclass,SEED=2	5cf85f6	SUBMITTED	S5-seed
+2026-12-09T16:28:07+00:00	3615437	sciama/jobs/exp03_internvl_seed.slurm	MODEL_ID=OpenGVLab/InternVL3-1B-hf,TASK=singleclass,SEED=3	5cf85f6	SUBMITTED	S5-seed
+2026-12-09T16:28:13+00:00	3615439	sciama/jobs/exp03_internvl_seed.slurm	MODEL_ID=OpenGVLab/InternVL3_5-1B-hf,TASK=singleclass,SEED=2	5cf85f6	SUBMITTED	S5-seed
+2026-12-09T16:28:19+00:00	3615440	sciama/jobs/exp03_internvl_seed.slurm	MODEL_ID=OpenGVLab/InternVL3_5-1B-hf,TASK=singleclass,SEED=3	5cf85f6	SUBMITTED	S5-seed

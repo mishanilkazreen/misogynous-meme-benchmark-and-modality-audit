@@ -1,0 +1,195 @@
+{
+  "task": "fine-tuned InternVL rows over QLoRA seeds 1-3",
+  "created_utc": "2026-12-10T17:28:43+00:00",
+  "command": "uv run python -m scripts.revision.internvl_seeds",
+  "scorer": "scripts/official_mami_evaluation.py (compute_scoreA)",
+  "sd": "sample standard deviation (n - 1) over the three seeds",
+  "sciama_jobs": {
+    "seed 1": "S5 (3579026, 3584855)",
+    "seeds 2 and 3": "S5-seed (3615436-3615440)"
+  },
+  "models": {
+    "InternVL3-1B-hf": {
+      "seeds": {
+        "1": {
+          "validation": {
+            "file": "results/validation/internvl_validation_internvl3_1b_hf_finetuned_seed1.json",
+            "score_a": 0.7794261812953402,
+            "accuracy": 0.784,
+            "positive_rate": 0.644,
+            "refusals": 0
+          },
+          "test": {
+            "file": "results/test/internvl_test_internvl3_1b_hf_finetuned_seed1.json",
+            "score_a": 0.5622965673818855,
+            "accuracy": 0.615,
+            "positive_rate": 0.847,
+            "refusals": 0
+          }
+        },
+        "2": {
+          "validation": {
+            "file": "results/validation/internvl_validation_internvl3_1b_hf_finetuned_seed2.json",
+            "score_a": 0.820636789498735,
+            "accuracy": 0.821,
+            "positive_rate": 0.545,
+            "refusals": 0
+          },
+          "test": {
+            "file": "results/test/internvl_test_internvl3_1b_hf_finetuned_seed2.json",
+            "score_a": 0.6549027553957063,
+            "accuracy": 0.673,
+            "positive_rate": 0.729,
+            "refusals": 0
+          }
+        },
+        "3": {
+          "validation": {
+            "file": "results/validation/internvl_validation_internvl3_1b_hf_finetuned_seed3.json",
+            "score_a": 0.824999824999825,
+            "accuracy": 0.825,
+            "positive_rate": 0.499,
+            "refusals": 0
+          },
+          "test": {
+            "file": "results/test/internvl_test_internvl3_1b_hf_finetuned_seed3.json",
+            "score_a": 0.6636814490643992,
+            "accuracy": 0.677,
+            "positive_rate": 0.699,
+            "refusals": 0
+          }
+        }
+      },
+      "summary": {
+        "validation": {
+          "score_a": {
+            "mean": 0.8083542652646334,
+            "sd": 0.02514725733150239,
+            "min": 0.7794261812953402,
+            "max": 0.824999824999825
+          },
+          "accuracy": {
+            "mean": 0.8099999999999999,
+            "sd": 0.022605309110914587,
+            "min": 0.784,
+            "max": 0.825
+          }
+        },
+        "test": {
+          "score_a": {
+            "mean": 0.6269602572806636,
+            "sd": 0.056172154659815184,
+            "min": 0.5622965673818855,
+            "max": 0.6636814490643992
+          },
+          "accuracy": {
+            "mean": 0.655,
+            "sd": 0.03469870314579498,
+            "min": 0.615,
+            "max": 0.677
+          }
+        }
+      },
+      "validation_minus_test_score_a": {
+        "per_seed": [
+          0.21712961391345476,
+          0.16573403410302867,
+          0.16131837593542586
+        ],
+        "min": 0.16131837593542586,
+        "max": 0.21712961391345476
+      }
+    },
+    "InternVL3.5-1B-hf": {
+      "seeds": {
+        "1": {
+          "validation": {
+            "file": "results/validation/internvl_validation_internvl3_5_1b_hf_finetuned_seed1.json",
+            "score_a": 0.8169690677724535,
+            "accuracy": 0.817,
+            "positive_rate": 0.513,
+            "refusals": 0
+          },
+          "test": {
+            "file": "results/test/internvl_test_internvl3_5_1b_hf_finetuned_seed1.json",
+            "score_a": 0.6517581018217729,
+            "accuracy": 0.665,
+            "positive_rate": 0.695,
+            "refusals": 0
+          }
+        },
+        "2": {
+          "validation": {
+            "file": "results/validation/internvl_validation_internvl3_5_1b_hf_finetuned_seed2.json",
+            "score_a": 0.7889238014923388,
+            "accuracy": 0.789,
+            "positive_rate": 0.519,
+            "refusals": 0
+          },
+          "test": {
+            "file": "results/test/internvl_test_internvl3_5_1b_hf_finetuned_seed2.json",
+            "score_a": 0.6496160289263737,
+            "accuracy": 0.662,
+            "positive_rate": 0.688,
+            "refusals": 0
+          }
+        },
+        "3": {
+          "validation": {
+            "file": "results/validation/internvl_validation_internvl3_5_1b_hf_finetuned_seed3.json",
+            "score_a": 0.8249606161386311,
+            "accuracy": 0.825,
+            "positive_rate": 0.515,
+            "refusals": 0
+          },
+          "test": {
+            "file": "results/test/internvl_test_internvl3_5_1b_hf_finetuned_seed3.json",
+            "score_a": 0.6297342647763853,
+            "accuracy": 0.654,
+            "positive_rate": 0.756,
+            "refusals": 0
+          }
+        }
+      },
+      "summary": {
+        "validation": {
+          "score_a": {
+            "mean": 0.8102844951344744,
+            "sd": 0.01892552868421703,
+            "min": 0.7889238014923388,
+            "max": 0.8249606161386311
+          },
+          "accuracy": {
+            "mean": 0.8103333333333333,
+            "sd": 0.018903262505010388,
+            "min": 0.789,
+            "max": 0.825
+          }
+        },
+        "test": {
+          "score_a": {
+            "mean": 0.6437027985081772,
+            "sd": 0.01214442547156757,
+            "min": 0.6297342647763853,
+            "max": 0.6517581018217729
+          },
+          "accuracy": {
+            "mean": 0.6603333333333333,
+            "sd": 0.005686240703077332,
+            "min": 0.654,
+            "max": 0.665
+          }
+        }
+      },
+      "validation_minus_test_score_a": {
+        "per_seed": [
+          0.16521096595068063,
+          0.13930777256596505,
+          0.19522635136224586
+        ],
+        "min": 0.13930777256596505,
+        "max": 0.19522635136224586
+      }
+    }
+  }
+}

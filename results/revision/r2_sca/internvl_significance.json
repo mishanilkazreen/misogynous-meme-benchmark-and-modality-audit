@@ -1,0 +1,86 @@
+{
+  "task": "zero-shot InternVL significance tests",
+  "created": "2026-12-21T20:15:31+00:00",
+  "split": "test",
+  "n_memes": 1000,
+  "n_boot": 10000,
+  "seed": 0,
+  "metric": "macro-F1 (MAMI Score A), zero-shot runs, one prompt",
+  "comparisons": [
+    {
+      "first": "InternVL3.5-2B",
+      "second": "InternVL3.5-1B",
+      "macro_f1_first": 0.699,
+      "macro_f1_second": 0.514,
+      "difference": 0.185,
+      "ci95": [
+        0.1448,
+        0.2244
+      ],
+      "ci_excludes_zero": true,
+      "mcnemar_only_first_right": 308,
+      "mcnemar_only_second_right": 187,
+      "mcnemar_p": 5.971116922192261e-08
+    },
+    {
+      "first": "InternVL3.5-4B",
+      "second": "InternVL3.5-2B",
+      "macro_f1_first": 0.7012,
+      "macro_f1_second": 0.699,
+      "difference": 0.0021,
+      "ci95": [
+        -0.0328,
+        0.0373
+      ],
+      "ci_excludes_zero": false,
+      "mcnemar_only_first_right": 175,
+      "mcnemar_only_second_right": 165,
+      "mcnemar_p": 0.6255485051029746
+    },
+    {
+      "first": "InternVL3.5-8B",
+      "second": "InternVL3.5-4B",
+      "macro_f1_first": 0.7279,
+      "macro_f1_second": 0.7012,
+      "difference": 0.0267,
+      "ci95": [
+        0.0011,
+        0.0523
+      ],
+      "ci_excludes_zero": true,
+      "mcnemar_only_first_right": 84,
+      "mcnemar_only_second_right": 63,
+      "mcnemar_p": 0.09870072731432866
+    },
+    {
+      "first": "InternVL3.5-2B",
+      "second": "InternVL3-2B",
+      "macro_f1_first": 0.699,
+      "macro_f1_second": 0.5045,
+      "difference": 0.1945,
+      "ci95": [
+        0.1536,
+        0.2343
+      ],
+      "ci_excludes_zero": true,
+      "mcnemar_only_first_right": 318,
+      "mcnemar_only_second_right": 200,
+      "mcnemar_p": 2.4418070278181587e-07
+    },
+    {
+      "first": "InternVL3-8B",
+      "second": "InternVL3.5-8B",
+      "macro_f1_first": 0.7467,
+      "macro_f1_second": 0.7279,
+      "difference": 0.0188,
+      "ci95": [
+        -0.0134,
+        0.0512
+      ],
+      "ci_excludes_zero": false,
+      "mcnemar_only_first_right": 152,
+      "mcnemar_only_second_right": 136,
+      "mcnemar_p": 0.3767899891315755
+    }
+  ]
+}

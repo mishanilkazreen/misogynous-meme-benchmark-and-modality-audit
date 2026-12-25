@@ -96,12 +96,25 @@ ML_DISPLAY = {
 # Extra aliases used in the paper's tables for the same estimators.
 ML_ALIASES = {"LDA": "Linear Discriminant Analysis", "Ridge": "Ridge Classifier"}
 
-# auto_benchmark model configs holding the PaddleOCR-text per-sample predictions.
-TABULAR_PADDLE_CFG = {
-    ("A", "validation"): "mami_tabular_model",
-    ("A", "test"): "mami_tabular_model_test",
-    ("B", "validation"): "mami_tabular_model_multiclass",
-    ("B", "test"): "mami_tabular_model_multiclass_test",
+# auto_benchmark model configs holding per-sample predictions by (variant, task, split).
+TABULAR_CFG = {
+    ("provided", "A", "validation"): "mami_tabular_model_provided",
+    ("provided", "A", "test"): "mami_tabular_model_provided_test",
+    ("provided", "B", "validation"): "mami_tabular_model_multiclass_provided",
+    ("provided", "B", "test"): "mami_tabular_model_multiclass_provided_test",
+    ("paddleocr", "A", "validation"): "mami_tabular_model",
+    ("paddleocr", "A", "test"): "mami_tabular_model_test",
+    ("paddleocr", "B", "validation"): "mami_tabular_model_multiclass",
+    ("paddleocr", "B", "test"): "mami_tabular_model_multiclass_test",
+    ("combined", "A", "validation"): "mami_tabular_model_combined",
+    ("combined", "A", "test"): "mami_tabular_model_combined_test",
+    ("combined", "B", "validation"): "mami_tabular_model_multiclass_combined",
+    ("combined", "B", "test"): "mami_tabular_model_multiclass_combined_test",
+}
+TABULAR_EMB_SUFFIX = {
+    "provided": ".npz",
+    "paddleocr": "_ocr_paddleocr.npz",
+    "combined": "_combined_paddleocr.npz",
 }
 
 
@@ -275,29 +288,35 @@ def load_json_run(path: Path, split: str, task: str, truth: Truth, allow_subset:
     )
 
 
-def tabular_csv_path(task: str, split: str) -> tuple[Path, Path]:
-    """Return (predictions CSV, embedding NPZ) for the PaddleOCR tabular run, checked via configs."""
-    cfg_name = TABULAR_PADDLE_CFG[(task, split)]
+def tabular_csv_path(variant: str, task: str, split: str) -> tuple[Path, Path]:
+    """Return (predictions CSV, embedding NPZ) for a tabular run, checked via configs."""
+    cfg_name = TABULAR_CFG[(variant, task, split)]
     model_cfg_path = AB_DIR / "config" / "model" / f"{cfg_name}.yaml"
     model_cfg = yaml.safe_load(REG.read_text(model_cfg_path))
     data_cfg_path = AB_DIR / "config" / "data" / f"{model_cfg['data_config_name']}.yaml"
     data_cfg = yaml.safe_load(REG.read_text(data_cfg_path))
     npz_name = Path(data_cfg["dataset"]["val_embeddings"]).name
-    expected = f"{split}_vit_l_14_quickgelu_ocr_paddleocr.npz"
+    expected = f"{split}_vit_l_14_quickgelu{TABULAR_EMB_SUFFIX[variant]}"
     if npz_name != expected:
         raise ValueError(f"{cfg_name}: evaluates {npz_name}, expected {expected}")
     csv_path = AB_DIR / "results" / "model_results" / cfg_name / f"{cfg_name}_predictions.csv"
     return csv_path, EMB_DIR / npz_name
 
 
-def load_tabular_runs(task: str, split: str, truth: Truth) -> dict[str, Run]:
-    """Load all PaddleOCR-text classical-classifier runs from the auto_benchmark CSV.
+def load_tabular_runs(variant: str, task: str, split: str, truth: Truth) -> dict[str, Run]:
+    """Load all classical-classifier runs for ``variant`` from the auto_benchmark CSV.
 
-    The CSV has no image ids; rows follow the evaluation NPZ order. The ``Actual`` column is
-    asserted equal to the NPZ labels in that order, which fixes the id alignment.
+    The CSV has no image ids; rows follow the evaluation NPZ order. We verify that the
+    variant's evaluation NPZ shares the exact ``image_ids`` and label order as ``truth``,
+    and assert the CSV ``Actual`` column matches in that order.
     """
-    csv_path, _ = tabular_csv_path(task, split)
+    csv_path, emb_path = tabular_csv_path(variant, task, split)
     REG.register(csv_path)
+    REG.register(emb_path)
+    emb_data = np.load(emb_path, allow_pickle=False)
+    emb_ids = [str(x) for x in emb_data["image_ids"].tolist()]
+    if emb_ids != truth.ids:
+        raise ValueError(f"{rel(emb_path)}: image_ids order disagrees with {split} truth")
     with csv_path.open(encoding="utf-8") as handle:
         rows = list(csv.reader(handle))
     header, body = rows[0], [r for r in rows[1:] if r]
@@ -564,8 +583,8 @@ VLM_SPECS = [
         "N/A",
         True,
         {
-            "A": "llava_{s}_llava_1_5_7b_hf_finetuned.json",
-            "B": "llava_{s}_llava_1_5_7b_hf_multiclass_finetuned.json",
+            "A": "llava_{s}_llava_1_5_7b_hf_finetuned_seed*.json",
+            "B": "llava_{s}_llava_1_5_7b_hf_multiclass_finetuned_seed*.json",
         },
     ),
     ModelSpec(
@@ -690,6 +709,8 @@ def collect() -> tuple[dict[str, Any], dict[tuple[str, str, str], list[Run]]]:
                     (RESULTS / split).glob(pattern.format(s=split)),
                     key=lambda p: (seed_of(p) or 0, p.name),
                 )
+                if "_seed*" in pattern:
+                    files = [p for p in files if seed_of(p) is not None]
                 if not files:
                     conflated = sorted((RESULTS / split).glob("*test_validation*"))
                     entry["tasks"][task][split] = {
@@ -722,9 +743,10 @@ def collect() -> tuple[dict[str, Any], dict[tuple[str, str, str], list[Run]]]:
                 }
         models[spec.key] = entry
 
-    # Classical classifiers: PaddleOCR text (per-sample CSV) and provided / combined (summary).
-    paddle: dict[tuple[str, str], dict[str, Run]] = {
-        (task, split): load_tabular_runs(task, split, truths[split])
+    # Classical classifiers: provided, PaddleOCR and combined text (all per-sample CSVs).
+    tabular: dict[tuple[str, str, str], dict[str, Run]] = {
+        (variant, task, split): load_tabular_runs(variant, task, split, truths[split])
+        for variant in ("provided", "paddleocr", "combined")
         for task in ("A", "B")
         for split in SPLITS
     }
@@ -754,32 +776,20 @@ def collect() -> tuple[dict[str, Any], dict[tuple[str, str, str], list[Run]]]:
             for task in ("A", "B"):
                 for split in SPLITS:
                     summ = summaries[(variant, task, split)]
-                    if variant == "paddleocr":
-                        run = paddle[(task, split)][name]
-                        runs[(ml_key(variant, name), task, split)] = [run]
-                        metrics = score_run(run)
-                        for k in ("acc", "score_a", "score_b", "subtype_f1", "em"):
-                            if k in metrics and abs(metrics[k] - summ["models"][name][k]) > 1e-5:
-                                raise AssertionError(f"{run.path}: {name} {k} != summary JSON")
-                        cell = {
-                            "available": True,
-                            "source_kind": "per_sample",
-                            "official_scorer": True,
-                            "files": [run.path],
-                            "run_info": [run.info],
-                            "complete_split": True,
-                        }
-                    else:
-                        metrics = summ["models"][name]
-                        fname = "binary" if task == "A" else "multiclass_mami"
-                        cell = {
-                            "available": True,
-                            "source_kind": "summary_only",
-                            "official_scorer": False,
-                            "files": [f"results/{split}/tabular_{variant}_{fname}.json"],
-                            "missing_per_sample_csv": summ["source_csv_missing"],
-                            "complete_split": True,
-                        }
+                    run = tabular[(variant, task, split)][name]
+                    runs[(ml_key(variant, name), task, split)] = [run]
+                    metrics = score_run(run)
+                    for k in ("acc", "score_a", "score_b", "subtype_f1", "em"):
+                        if k in metrics and abs(metrics[k] - summ["models"][name][k]) > 1e-5:
+                            raise AssertionError(f"{run.path}: {name} {k} != summary JSON")
+                    cell: dict[str, Any] = {
+                        "available": True,
+                        "source_kind": "per_sample",
+                        "official_scorer": True,
+                        "files": [run.path],
+                        "run_info": [run.info],
+                        "complete_split": True,
+                    }
                     cell.update(
                         {
                             "n_seeds": 1,
@@ -906,23 +916,47 @@ def compute_stats(
             "n_seeds": len(rs),
             "seed_range": [min(per_seed), max(per_seed)],
         }
-    for key, entry in models.items():
-        if entry["variant"] in ("provided", "combined"):
-            stats["ci95_test"].setdefault(key, {})["note"] = (
-                "not computable: per-sample predictions for this text variant are not in the "
-                "repository (only aggregate summary JSONs)"
-            )
-
     svm = "Support Vector Machine - RBF SVC"
     pairs = [
         ("gemini_vs_qwen7b_qlora", "gemini", "qwen7b_ft", "A"),
         ("gemini_vs_qwen7b_qlora", "gemini", "qwen7b_ft", "B"),
+        ("qwen7b_qlora_vs_svm_rbf_provided", "qwen7b_ft", ml_key("provided", svm), "B"),
         ("qwen7b_qlora_vs_svm_rbf_paddleocr", "qwen7b_ft", ml_key("paddleocr", svm), "B"),
+        (
+            "svm_rbf_vs_xgboost_provided",
+            ml_key("provided", svm),
+            ml_key("provided", "XGBoost"),
+            "A",
+        ),
         (
             "svm_rbf_vs_xgboost_paddleocr",
             ml_key("paddleocr", svm),
             ml_key("paddleocr", "XGBoost"),
             "A",
+        ),
+        (
+            "svm_rbf_provided_vs_paddleocr",
+            ml_key("provided", svm),
+            ml_key("paddleocr", svm),
+            "A",
+        ),
+        (
+            "svm_rbf_provided_vs_paddleocr",
+            ml_key("provided", svm),
+            ml_key("paddleocr", svm),
+            "B",
+        ),
+        (
+            "svm_rbf_provided_vs_combined",
+            ml_key("provided", svm),
+            ml_key("combined", svm),
+            "B",
+        ),
+        (
+            "svm_rbf_paddleocr_vs_combined",
+            ml_key("paddleocr", svm),
+            ml_key("combined", svm),
+            "B",
         ),
         ("qwen7b_qlora_vs_qwen7b_zero_shot", "qwen7b_ft", "qwen7b_zs", "A"),
         ("qwen7b_qlora_vs_qwen7b_zero_shot", "qwen7b_ft", "qwen7b_zs", "B"),
@@ -943,18 +977,7 @@ def compute_stats(
         flags = [r.path for r in (rx[0], ry[0]) if r.info.get("degenerate_constant_prediction")]
         if flags:
             res["warning"] = f"constant-prediction (likely failed) run(s): {flags}"
-        if "paddleocr" in label:
-            res["note"] = (
-                "SVM-RBF / XGBoost use PaddleOCR-text embeddings: the paper's provided-text "
-                "rows have no per-sample predictions in the repository"
-            )
         tests[f"{label}__task_{task}"] = res
-    tests["svm_rbf_provided_vs_paddleocr__task_B"] = {
-        "computed": False,
-        "reason": "per-sample predictions for the provided-text run "
-        "(auto_benchmark/results/model_results/mami_tabular_model_multiclass_provided_test/) "
-        "are not in the repository; only aggregate metrics exist, so no paired test is possible",
-    }
     stats["paired_tests_test"] = tests
     stats["all_negative"] = {s: all_negative(load_truth(s)) for s in SPLITS}
     stats["thresholds"] = threshold_audit(models)
@@ -1112,7 +1135,6 @@ def write_tables(models: dict[str, Any]) -> None:
         "% Columns: Model & Origin & Thr & test metrics & validation metrics.",
         "% Values are mean$\\pm$SD over seeds where (n=k) is shown; otherwise a single run.",
         "% $^{\\dagger}$ validation subset (Gemini: 400 memes, VisualBERT: 100 memes).",
-        "% $^{s}$ aggregate summary JSON only (per-sample predictions not in the repository).",
         "% 'margin 0' = estimator.predict() uses the decision_function sign.",
     ]
     for task, (fname, sort_metric, cols) in specs.items():
@@ -1125,8 +1147,6 @@ def write_tables(models: dict[str, Any]) -> None:
                 continue
             n = cells["test"]["n_seeds"]
             name = entry["name"] + (f" ($n{{=}}{n}$)" if n > 1 else "")
-            if cells["test"].get("source_kind") == "summary_only":
-                name += r"$^{s}$"
             parts = [name, entry["origin"], entry["thr"]]
             for split in ("test", "validation"):
                 parts += [fmt(cells[split], m, pct) for m, pct in cols]
@@ -1186,11 +1206,29 @@ TABLES = {
 PCT_METRICS = {"acc", "em"}
 
 
+def unwrap_revtab(raw: str) -> str:
+    """Strip ``\\revtab{...}`` markup wrappers while preserving inner braces."""
+    text = raw.strip()
+    while text.startswith(r"\revtab{") and text.endswith("}"):
+        text = text[len(r"\revtab{") : -1].strip()
+    return text
+
+
 def clean_name(raw: str) -> str:
-    """Strip citations and \\texttt from a table name cell."""
+    """Strip \\revtab, citations and \\texttt from a table name cell."""
+    raw = unwrap_revtab(raw)
     raw = re.sub(r"~?\\cite\{[^}]*\}", "", raw)
     raw = re.sub(r"\\texttt\{([^}]*)\}", r"\1", raw)
     return raw.strip()
+
+
+def clean_cell_value(raw: str) -> str:
+    """Extract the scalar mean token from a table metric cell (stripping \\revtab, \\% and SD)."""
+    text = unwrap_revtab(raw)
+    text = text.replace(r"$^{\dagger}$", "").replace(r"\%", "").strip()
+    if r"$\pm$" in text:
+        text = text.split(r"$\pm$", 1)[0].strip()
+    return text
 
 
 def table_rows(lines: list[str], label: str) -> list[tuple[int, list[str]]]:
@@ -1215,7 +1253,7 @@ def table_rows(lines: list[str], label: str) -> list[tuple[int, list[str]]]:
 
 def resolve(cells: list[str]) -> str | None:
     """Map a paper row to a registry key (None for literature rows)."""
-    name, second = clean_name(cells[0]), cells[1].strip()
+    name, second = clean_name(cells[0]), clean_name(cells[1])
     if second == "Literature":
         return None
     if second == "ML on emb":
@@ -1259,7 +1297,7 @@ def paper_diffs(models: dict[str, Any], stats: dict[str, Any]) -> dict[str, Any]
             if key is None:
                 continue
             for col, raw in zip(cols, cells[-len(cols) :], strict=True):
-                old = raw.replace(r"\%", "").strip()
+                old = clean_cell_value(raw)
                 new_text, new_val = value_of(models, key, task, col)
                 if old == "N/A" and new_val is None:
                     continue
@@ -1277,17 +1315,18 @@ def paper_diffs(models: dict[str, Any], stats: dict[str, Any]) -> dict[str, Any]
                         "main_tex_lines_with_old": grep_lines(lines, old) if old != "N/A" else [],
                     }
                 )
-    # Table A3 (text-modality ablation, test split).
+    # Table A3 (text-modality ablation, test split; skip VLM rows added separately).
     for line_no, cells in table_rows(lines, "tab:appendix_ocr_ablation"):
-        est = ML_ALIASES.get(clean_name(cells[0])) or next(
-            k for k, v in ML_DISPLAY.items() if v == clean_name(cells[0])
-        )
+        row_name = clean_name(cells[0])
+        if "(VLM)" in row_name or "(Zero-Shot VLM)" in row_name:
+            continue
+        est = ML_ALIASES.get(row_name) or next(k for k, v in ML_DISPLAY.items() if v == row_name)
         for (variant, metric), raw in zip(
             [(v, m) for v in ("provided", "paddleocr", "combined") for m in ("score_b", "em")],
             cells[1:],
             strict=True,
         ):
-            old = raw.replace(r"\%", "").strip()
+            old = clean_cell_value(raw)
             new_text, new_val = value_of(models, ml_key(variant, est), "B", f"test_{metric}")
             if new_val is not None and float(old) == new_val:
                 continue
@@ -1295,7 +1334,7 @@ def paper_diffs(models: dict[str, Any], stats: dict[str, Any]) -> dict[str, Any]
                 {
                     "table": "tab:appendix_ocr_ablation",
                     "line": line_no,
-                    "row": clean_name(cells[0]),
+                    "row": row_name,
                     "key": ml_key(variant, est),
                     "column": f"test_{metric}",
                     "old": old,
@@ -1390,9 +1429,8 @@ def write_readme(stats: dict[str, Any], diffs: dict[str, Any]) -> None:
         "- `table_task_a.tex`, `table_task_b.tex`: LaTeX rows (mean±SD over seeds where n>1).",
         "- `stats.json`: bootstrap CIs, paired tests, all-negative baseline, thresholds, drops.",
         "",
-        "Caveats: provided-text ML rows come from summary JSONs only (their per-sample CSVs are",
-        "absent), so they have no CI or paired test; PaddleOCR-text rows are scored per sample.",
-        "Gemini Task B test predicts `shaming` only for all 1000 memes (failed run, re-run needed).",
+        "Caveats: all ML rows (provided, PaddleOCR, combined) and all VLM/CLIP runs are scored",
+        "per sample with the official scorer (zero summary-only fallbacks).",
         "LLaVA zero-shot validation exists only in conflated test+validation files (rejected).",
         *textwrap.wrap(
             f"All-negative Exact Match: test {100 * neg['test']['task_b']['em']:.1f}%, "
