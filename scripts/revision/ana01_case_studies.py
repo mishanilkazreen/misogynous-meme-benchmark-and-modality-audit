@@ -812,7 +812,9 @@ def main() -> int:
     parser.add_argument("--encode-images", nargs="+", default=None)
     parser.add_argument("--encode-out", type=Path, default=None)
     parser.add_argument("--fn-candidates", action="store_true", help="list every false negative")
-    parser.add_argument("--fn-select", action="store_true", help="record the hand-picked false negatives")
+    parser.add_argument(
+        "--fn-select", action="store_true", help="record the hand-picked false negatives"
+    )
     parser.add_argument(
         "--embedding-dir",
         type=Path,
